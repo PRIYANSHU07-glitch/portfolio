@@ -635,7 +635,7 @@ void main () {
   outColor = vec4(vec3(uDark) * a, a);
 }`;
 
-const CL_SEG = 96, CL_NODES = CL_SEG + 1, CL_DT = 1 / 120;
+const CL_SEG = LOW ? 48 : 96, CL_NODES = CL_SEG + 1, CL_DT = 1 / 120;
 const CL_WAVE = 30, CL_STIFF = 0.55, CL_GAIN = 5.0, CL_BLEED = 48;
 const CLOTH_DEFAULTS = {
   pin: 'top', wind: 3, speed: .5, amplitude: 30, drape: 40, brush: 2.05,
@@ -721,7 +721,7 @@ function createCloth(output, plate, options) {
   }
 
   function syncSize() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, LOW ? 1.25 : 2);
     const w = Math.max(1, Math.round(output.clientWidth * dpr));
     const h = Math.max(1, Math.round(output.clientHeight * dpr));
     if (output.width !== w || output.height !== h) { output.width = w; output.height = h; }
@@ -954,7 +954,37 @@ function createCloth(output, plate, options) {
     ptr.x = x; ptr.y = y; ptr.inside = true; start();
   };
   const onLeave = () => { ptr.inside = false; };
-  wrapper.addEventListener('pointermove', onMove, { passive: true });
+
+  // Native vertical panning cancels the pointer. A brief impulse also
+  // gives taps and quick flicks a visible wave before the next frame.
+  let finger = null, dragged = false;
+  wrapper.addEventListener('pointerdown', e => {
+    dragged = false;
+    if (e.pointerType !== 'touch' || !e.isPrimary) return;
+    finger = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    onMove(e);
+    touch.s = 1;
+    edgeTo = .185;
+  }, { passive: true });
+  wrapper.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') {
+      if (finger?.id !== e.pointerId) return;
+      if (Math.hypot(e.clientX-finger.x, e.clientY-finger.y) > 9) dragged = true;
+    }
+    onMove(e);
+  }, { passive: true });
+  function releaseFinger(e) {
+    if (finger?.id !== e.pointerId) return;
+    finger = null;
+    edgeTo = .048;
+    onLeave();
+  }
+  for (const event of ['pointerup','pointercancel','lostpointercapture'])
+    wrapper.addEventListener(event, releaseFinger, { passive: true });
+  wrapper.addEventListener('click', e => {
+    if (dragged && e.detail) e.preventDefault();
+    dragged = false;
+  });
   wrapper.addEventListener('pointerleave', onLeave, { passive: true });
   const onHidden = () => { if (document.hidden) { running = false; cancelAnimationFrame(raf); } else start(); };
   document.addEventListener('visibilitychange', onHidden);
@@ -984,14 +1014,14 @@ function clothPlate(img, w, h, contain) {
 }
 
 function buildCardCloth() {
-  if (COARSE) return;                     /* no pointer to brush it with */
+
   $$('.cards .card-fr').forEach(fr => {
     const inline = fr.querySelector('img');
     const url = inline?.src || (getComputedStyle(fr).backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1];
     if (!url) return;
     const img = new Image();
     img.onload = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const dpr = Math.min(devicePixelRatio || 1, LOW ? 1.25 : 2);
       let plate = null, pw = 0, ph = 0;
       const get = () => {
         const w = Math.round(fr.clientWidth * dpr), h = Math.round(fr.clientHeight * dpr);
@@ -1002,7 +1032,7 @@ function buildCardCloth() {
       out.className = 'cloth-out'; out.setAttribute('aria-hidden', 'true');
       fr.appendChild(out);
       const inst = createCloth(out, get, { wind: 3, speed: .5, amplitude: 30, drape: 40,
-        brush: 2.05, brushSize: 150, damping: 1, light: .5, sheen: .1, shadow: .25,
+        brush: COARSE ? 2.8 : 2.05, brushSize: COARSE ? 85 : 150, damping: 1, light: .5, sheen: .1, shadow: .25,
         cornerRadius: 20, perspective: 1200, pin: 'top' });
       /* only hide the card's own painting once the fabric is really carrying it */
       if (!inst) { out.remove(); return; }
@@ -1809,7 +1839,7 @@ const JOBS = [
   ['Reflecting the city', river],
   ['Raising the mist', () => { buildAtmosphere(); buildLeafFall(); buildWisps(); }],
   ['Polishing the water', () => {
-    initPost(); buildCards(); if (!REDUCE && !LOW) buildCardCloth();
+    initPost(); buildCards(); if (!REDUCE) buildCardCloth();
     WORLD.fg.forEach(m => m.layers.set(1));
     WORD.glyphs.forEach(m => m.layers.set(2));
     if (WORLD.rain) WORLD.rain.layers.set(1);
