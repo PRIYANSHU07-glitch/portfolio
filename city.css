@@ -101,3 +101,8 @@ small{letter-spacing:.12em;font-size:11px}
 
 #pluto-ai{scroll-margin-top:calc(var(--nav-h) + 12px)}
 #pluto-ai:target{opacity:1;transform:none}
+
+.card{border-top:1px solid #cee3ff42;padding-top:20px}
+.card h3{margin:0 0 16px}
+.card small{display:block;margin-bottom:10px}
+@media(min-width:821px){.card h3{font-size:clamp(21px,2.2vw,36px)}}
