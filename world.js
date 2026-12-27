@@ -967,11 +967,13 @@ function createCloth(output, plate, options) {
 /* the plate: the card's own still, cover-cropped, carrying the two scrims the
    CSS used to lay over it — baked in so they ripple with the cloth instead of
    sitting flat on top of it */
-function clothPlate(img, w, h) {
+function clothPlate(img, w, h, contain) {
   const c = cvs(Math.max(1, w | 0), Math.max(1, h | 0)), x = c.getContext('2d');
-  const s = Math.max(c.width / img.width, c.height / img.height);
+  const s = (contain ? Math.min : Math.max)(c.width / img.width, c.height / img.height);
+  if (contain) { x.fillStyle = '#050817'; x.fillRect(0, 0, c.width, c.height); }
   const dw = img.width * s, dh = img.height * s;
   x.drawImage(img, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+  if (contain) return c;
   let g = x.createLinearGradient(0, 0, 0, c.height);
   g.addColorStop(.36, 'rgba(3,6,9,.05)'); g.addColorStop(1, 'rgba(3,6,9,.73)');
   x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
@@ -984,7 +986,8 @@ function clothPlate(img, w, h) {
 function buildCardCloth() {
   if (COARSE) return;                     /* no pointer to brush it with */
   $$('.cards .card-fr').forEach(fr => {
-    const url = (getComputedStyle(fr).backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1];
+    const inline = fr.querySelector('img');
+    const url = inline?.src || (getComputedStyle(fr).backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1];
     if (!url) return;
     const img = new Image();
     img.onload = () => {
@@ -992,7 +995,7 @@ function buildCardCloth() {
       let plate = null, pw = 0, ph = 0;
       const get = () => {
         const w = Math.round(fr.clientWidth * dpr), h = Math.round(fr.clientHeight * dpr);
-        if (!plate || w !== pw || h !== ph) { plate = clothPlate(img, w, h); pw = w; ph = h; }
+        if (!plate || w !== pw || h !== ph) { plate = clothPlate(img, w, h, !!inline); pw = w; ph = h; }
         return plate;
       };
       const out = document.createElement('canvas');
