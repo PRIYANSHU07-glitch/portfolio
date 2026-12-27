@@ -712,7 +712,10 @@ function createCloth(output, plate, options) {
     new Uint8Array([0, 0, 0, 0]));
 
   /* the one place this differs from the component: the plate goes straight in */
+  let needsCheck = true;
   function upload() {
+    needsCheck = true;
+    wrapper.classList.remove('on-cloth');
     const c = plate();
     if (!c || !c.width) return;
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -908,6 +911,26 @@ function createCloth(output, plate, options) {
   }
 
   let raf = 0, last = performance.now(), debt = 0, running = false, visible = false, dead = false;
+  function usePhoto() {
+    dead = true;
+    cancelAnimationFrame(raf);
+    wrapper.classList.remove('on-cloth');
+    output.hidden = true;
+    ro.disconnect();
+    io.disconnect();
+  }
+  // Sample one scanline on initial draw and after a texture resize only.
+  function hasPicture() {
+    const line = new Uint8Array(output.width * 4);
+    gl.readPixels(0, output.height >> 1, output.width, 1, gl.RGBA, gl.UNSIGNED_BYTE, line);
+    if (gl.isContextLost() || gl.getError() !== gl.NO_ERROR) return false;
+    let bright = 0;
+    for (let i=0; i<line.length; i+=4) {
+      if (line[i+3] > 200 && Math.max(line[i],line[i+1],line[i+2]) > 32) bright++;
+    }
+    return bright > output.width * .02;
+  }
+  output.addEventListener('webglcontextlost',usePhoto,{once:true});
   function frame(now) {
     if (dead) return;
     if (!visible) { running = false; return; }
@@ -932,6 +955,11 @@ function createCloth(output, plate, options) {
     }
     compose(width, height);
     draw();
+    if (needsCheck) {
+      if (!hasPicture()) return usePhoto();
+      needsCheck = false;
+      wrapper.classList.add('on-cloth');
+    }
     if (REDUCE || (config.wind <= .001 && energy < .004 && touch.s < .01)) { running = false; return; }
     raf = requestAnimationFrame(frame);
   }
@@ -998,34 +1026,27 @@ function createCloth(output, plate, options) {
    CSS used to lay over it — baked in so they ripple with the cloth instead of
    sitting flat on top of it */
 function clothPlate(img, w, h, contain) {
-  const c = cvs(Math.max(1, w | 0), Math.max(1, h | 0)), x = c.getContext('2d');
-  const s = (contain ? Math.min : Math.max)(c.width / img.width, c.height / img.height);
-  if (contain) { x.fillStyle = '#050817'; x.fillRect(0, 0, c.width, c.height); }
-  const dw = img.width * s, dh = img.height * s;
-  x.drawImage(img, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
-  if (contain) return c;
-  let g = x.createLinearGradient(0, 0, 0, c.height);
-  g.addColorStop(.36, 'rgba(3,6,9,.05)'); g.addColorStop(1, 'rgba(3,6,9,.73)');
-  x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
-  g = x.createLinearGradient(0, 0, 0, c.height);
-  g.addColorStop(.46, 'rgba(4,6,9,0)'); g.addColorStop(1, 'rgba(4,6,9,.80)');
-  x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
+  const c = cvs(Math.max(1,w), Math.max(1,h)), ctx = c.getContext('2d');
+  const s = (contain ? Math.min : Math.max)(c.width/img.naturalWidth, c.height/img.naturalHeight);
+  const dw = img.naturalWidth*s, dh = img.naturalHeight*s;
+  ctx.fillStyle = '#050817';
+  ctx.fillRect(0,0,c.width,c.height);
+  ctx.drawImage(img,(c.width-dw)/2,(c.height-dh)/2,dw,dh);
   return c;
 }
 
 function buildCardCloth() {
 
   $$('.cards .card-fr').forEach(fr => {
-    const inline = fr.querySelector('img');
-    const url = inline?.src || (getComputedStyle(fr).backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1];
-    if (!url) return;
-    const img = new Image();
-    img.onload = () => {
+    const img = fr.querySelector('img');
+    if (!img) return;
+    const mount = () => {
+      if (!img.naturalWidth) return;
       const dpr = Math.min(devicePixelRatio || 1, LOW ? 1.25 : 2);
       let plate = null, pw = 0, ph = 0;
       const get = () => {
         const w = Math.round(fr.clientWidth * dpr), h = Math.round(fr.clientHeight * dpr);
-        if (!plate || w !== pw || h !== ph) { plate = clothPlate(img, w, h, !!inline); pw = w; ph = h; }
+        if (!plate || w !== pw || h !== ph) { plate = clothPlate(img, w, h, fr.classList.contains('pluto-preview')); pw = w; ph = h; }
         return plate;
       };
       const out = document.createElement('canvas');
@@ -1036,13 +1057,12 @@ function buildCardCloth() {
         cornerRadius: 20, perspective: 1200, pin: 'top' });
       /* only hide the card's own painting once the fabric is really carrying it */
       if (!inst) { out.remove(); return; }
-      fr.classList.add('on-cloth');
+
       const card = fr.closest('.card') || fr;
       card.addEventListener('pointerenter', () => inst.setEdge(.185), { passive: true });
       card.addEventListener('pointerleave', () => inst.setEdge(.048), { passive: true });
     };
-    img.onerror = () => {};
-    img.src = url;
+    if (img.complete) mount(); else img.addEventListener('load', mount, {once:true});
   });
 }
 function buildLights() {
