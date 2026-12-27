@@ -125,7 +125,7 @@ WORLD.fg=[];
 function buildSky(){
   WORLD.city=new THREE.Group();
   scene.add(WORLD.city);
-  WORLD.panels=['roofs','bridge','archive','river'].map((name,i)=>{
+  WORLD.panels=['signal','bridge','archive','river'].map((name,i)=>{
     const texture=new THREE.TextureLoader().load('art/'+name+'.webp');
     texture.encoding=THREE.sRGBEncoding;
     const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({
@@ -148,11 +148,11 @@ function positionSky(){
     m.visible=fades[i]>.001;
     m.material.opacity=fades[i];
     m.scale.set(size*16/9,size,1);
-    m.position.x=-(size*16/9-a*h)*(a<1?.235:.36)-h*(RIG.mx*.009+camera.position.x*.0018);
-    m.position.y=-(size-h)*.34-h*RIG.my*.009;
+    m.position.x=-(size*16/9-a*h)*(i===0?.025:(a<1?.235:.36))-h*(RIG.mx*.009+camera.position.x*.0018);
+    m.position.y=-(size-h)*(i===0?.46:.34)-h*RIG.my*.009;
   });
 }
-function placeMoon(){ /* The silver moon is painted into the skyline. */ }
+function placeMoon(){ /* The searchlight is painted into the skyline. */ }
 function layoutWord(){ /* The name is set in accessible HTML. */ }
 function texLeaf(){
   const paper=cvs(128,96),x=paper.getContext('2d');
