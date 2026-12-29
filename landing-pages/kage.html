@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 #grain{
   position:fixed; inset:-1px; z-index:60; pointer-events:none;
-  opacity:.055; mix-blend-mode:overlay;
+  opacity:.0165; mix-blend-mode:overlay;
   background-repeat:repeat; background-size:180px 180px;
 }
 #vignette{
@@ -885,6 +885,11 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
  @font-face{font-family:Tiro;src:url('konark/tiro.ttf') format('truetype');font-display:swap}
  .pre-jp,.jp,.path-title{font-family:Tiro,serif;letter-spacing:normal}
  .pre-jp{font-size:20px}
+ .pre-meta{position:relative;justify-content:center;align-items:center}
+ .pre-meta > span{color:#d4a24c;text-transform:none;letter-spacing:.035em;font-size:clamp(13px,3.4vw,16px);animation:welcome-in .35s var(--ease) both}
+ .pre-meta b{position:absolute;right:0}
+ @keyframes welcome-in{from{opacity:0}to{opacity:1}}
+ .hero-top .hero-sub,body .hero-cue{color:#f5f4ee;text-shadow:0 1px 4px #060611,0 0 12px #070610}
  /* Retain the original label line box and footer wrap with Tiro. */
  .sec-head .k.jp{padding-bottom:1px}
  .foot-base .jp{min-width:12.76em;text-align:center}
@@ -922,7 +927,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     <div class="pre-jp" lang="hi">कर्म पथ</div>
     <div class="pre-bar"><i id="pre-fill"></i></div>
     <div class="pre-meta">
-      <span>Building the Sun Temple</span><b><span id="pre-pct">0</span>%</b>
+      <span>Welcome to my portfolio</span><b><span id="pre-pct">0</span>%</b>
     </div>
   </div>
 </div>
@@ -1766,7 +1771,7 @@ function texMoon(){
  x.drawImage(fbmCanvas(512,512,230,6,5,1.1),0,0)
  x.globalAlpha=1;x.globalCompositeOperation='destination-in'
  const edge=x.createRadialGradient(256,256,0,256,256,256)
- edge.addColorStop(0,'#fff');edge.addColorStop(.92,'#fff');edge.addColorStop(.963,'#ffffffbc');edge.addColorStop(1,'#ffffff00')
+ edge.addColorStop(0,'#fff');edge.addColorStop(.82,'#fff');edge.addColorStop(.90,'#ffffffe0');edge.addColorStop(.96,'#ffffff42');edge.addColorStop(1,'#ffffff00')
  x.fillStyle=edge;x.fillRect(0,0,512,512)
  return c
 }
@@ -2453,7 +2458,7 @@ function buildTemple(){
  const rnd=mulberry32(318)
  function point(x,y,z,shade,rim=0){
    const s=shade*(.8+.26*rnd()),w=Math.pow(Math.max(0,(x+14)/28),2)
-   const light=rim*(.14+w*2.3)*(1+2.7*Math.pow(Math.min(1,Math.max(0,x/(14.6-y*.73))),4))
+   const light=rim*(.19+w*2.95)*(1+3.55*Math.pow(Math.min(1,Math.max(0,x/(14.6-y*.73))),4))
    pos.push(x,y,z)
    col.push(.038*s+.52*light,.019*s+.177*light,.015*s+.038*light)
    uv.push((x+.83*z)*.44,y*.53)
@@ -2489,12 +2494,12 @@ function buildTemple(){
  }
  // Volumetric segmented amalaka and kalasha, fluted around a smooth profile.
  const crown=pos.length/3
- const profile=[[15.72,2.86],[15.94,2.5],[16,2.07],[16.23,1.82],[16.33,2.09],[16.49,2.45],[16.76,2.59],[17.02,2.41],[17.26,1.93],[17.34,1.25],[17.43,1.15],[17.53,.55],[17.73,.71],[18,.51],[18.25,.2],[18.77,0]]
+ const profile=[[15.72,2.86],[15.94,2.5],[16,2.07],[16.13,1.64],[16.18,1.96],[16.36,2.46],[16.63,2.72],[16.89,2.81],[17.14,2.72],[17.43,2.47],[17.64,1.95],[17.72,1.29],[17.82,.97],[17.95,.49],[18.1,.64],[18.32,.36],[18.51,.16],[18.77,0]]
  profile.forEach(([y,r],j)=>{
    for(let i=0;i<96;i++){
-     const a=i*TAU/96,t=j>=4&&j<10?Math.sin(a*24):0
-     const rad=r*(1+.075*t)
-     point(Math.cos(a)*rad,y,Math.sin(a)*rad,.4+t*.23,(.02+Math.max(0,Math.cos(a))*.52)*(1+.55*t))
+     const a=i*TAU/96,t=j>=4&&j<12?Math.cos(a*16):0
+     const rad=r*(1+.063*t)
+     point(Math.cos(a)*rad,y,Math.sin(a)*rad,.4+t*.23,(.044+Math.max(0,Math.cos(a))*.78)*(1+.8*t)*(j>=7?1.2:.48))
      if(j){const k=crown+(j-1)*96,l=k+i,m=k+(i+1)%96;face(l,m,m+96,l+96)}
    }
  })
@@ -2527,12 +2532,19 @@ function buildTemple(){
    p.restore()
  }
  const reliefMat=new THREE.MeshBasicMaterial({map:tx(tile,{aniso:2}),color:0xffe1c5})
+ // Reuse one turned sandstone profile for the shafts and their capitals.
+ const shaft=new THREE.LatheGeometry([[.21,0],[.21,.14],[.17,.18],[.19,.27],[.136,.36],[.135,.52],[.16,.57],[.124,.63],[.113,2.76],[.16,2.82],[.16,2.92],[.13,2.95],[.185,3.04],[.197,3.17],[.165,3.22],[.235,3.35],[.235,3.46]].map(([r,y])=>new THREE.Vector2(r,y)),10)
  const panels=[],trim=[]
+ // Alternating shadow cuts and raised lips across each carved bay.
+ const band=new THREE.BoxGeometry(1.025,.063,.14)
+ const bead=new THREE.SphereGeometry(.054,6,4)
  for(const side of [-1,1]){
    for(let j=0;j<9;j++){
      const x=3.42+j*1.02,z=x<5.1?7.69:x<7.9?7.99:x<8.85?7.69:x<10.9?7.19:6.81
      panels.push(new THREE.PlaneGeometry(.99,3.43).translate(side*x,2.47,z))
-     trim.push(new THREE.CylinderGeometry(.105,.145,3.5,8).translate(side*(x-.5),2.46,z+.14))
+     trim.push(shaft.clone().translate(side*(x-.5),.74,z+.14))
+     for(const y of [.74,.91,3.88,4.08,4.2])trim.push(band.clone().translate(side*x,y,z+.12))
+     for(let k=-2;k<=2;k++)trim.push(bead.clone().translate(side*x+k*.17,3.98,z+.18))
    }
    for(let j=0;j<4;j++){
      const x=1.48+j*.27,z=8.98-j*.14
@@ -2542,7 +2554,16 @@ function buildTemple(){
  }
  for(const [y,w,z] of [[4.13,5,8.95],[4.36,5.45,8.89],[4.55,5.7,8.81]])trim.push(new THREE.BoxGeometry(w,.16,.26).translate(0,y,z))
  g.add(new THREE.Mesh(mergeGeos(panels),reliefMat))
- g.add(new THREE.Mesh(mergeGeos(trim),new THREE.MeshBasicMaterial({map:tx(stone,{aniso:2,srgb:false}),color:0x38251d})))
+ const masonry=mergeGeos(trim),vertices=masonry.attributes.position,normals=masonry.attributes.normal
+ const light=new Float32Array(vertices.count*3)
+ for(let i=0;i<vertices.count;i++){
+   const x=vertices.getX(i),nx=normals.getX(i),up=normals.getY(i)
+   const rim=Math.pow(Math.max(0,nx),3)*(.13+.52*(x+12)/24)
+   const diffuse=.037+.027*up+.016*nx+.05*Math.exp(-Math.abs(x)*.64)
+   light.set([diffuse+rim,.54*diffuse+.39*rim,.34*diffuse+.093*rim],i*3)
+ }
+ masonry.setAttribute('color',new THREE.BufferAttribute(light,3))
+ g.add(new THREE.Mesh(masonry,new THREE.MeshBasicMaterial({map:tx(stone,{aniso:2,srgb:false}),vertexColors:true})))
  // Recessed warm light falls away from the threshold towards the lintel.
  const doorTex=cvs(128,196),c=doorTex.getContext('2d')
  const glow=c.createRadialGradient(65,178,4,65,178,167)
@@ -2575,7 +2596,7 @@ function buildTemple(){
   mist.position.set(0, F - 1.4, TEMPLE_Z + 10); mist.renderOrder = 2; scene.add(mist);
 }
 
-const MOON = { x: 12, y: 29.5, z: -72, r: 10.3 };
+const MOON = { x: 11.6, y: 23.8, z: -72, r: 10.3 };
 function buildMoon() {
   const disc = new THREE.Mesh(new THREE.PlaneGeometry(MOON.r * 2, MOON.r * 2),
     /* The whole blood-moon grade lives here, on a near-neutral albedo. The
@@ -2590,7 +2611,7 @@ function buildMoon() {
 
   /* the air around it — a wide, weak corona that the bloom picks up */
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(MOON.r * 6.4, MOON.r * 6.4),
-    new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(255,164,65,.90)', 'rgba(232,112,42,.26)')),
+    new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(255,167,73,.98)', 'rgba(240,117,45,.42)')),
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .44 }));
   halo.position.set(MOON.x, MOON.y, MOON.z - .3); halo.renderOrder = 0;
   scene.add(halo); WORLD.moonHalo = halo;
@@ -3662,7 +3683,7 @@ function initPost() {
   POST.comp = new THREE.ShaderMaterial({
     uniforms: {
       tS: { value: null }, tB: { value: null }, uRes: { value: new THREE.Vector2(w, h) },
-      uT: { value: 0 }, uBloom: { value: .34 }, uCA: { value: 1 }, uGrain: { value: .020 },
+      uT: { value: 0 }, uBloom: { value: .34 }, uCA: { value: 1 }, uGrain: { value: .006 },
       uVig: { value: 1 }, uExp: { value: .62 }, uFade: { value: 1 }, uSat: { value: 1.05 }
     },
     vertexShader: QUAD_VS,
@@ -3824,7 +3845,7 @@ function layoutWord() {
   const s = (R.x - L.x) * fill / WORD.ink.w;
   /* on a tall frame the mounds sit near mid-height, so the baseline has to
      ride above them or the whole word disappears into the grass */
-  const base = hit(0, narrow ? -.12 : -.425);
+  const base = hit(0, narrow ? -.16 : -.495);
   WORD.group.scale.setScalar(s);
   WORD.group.position.set(-WORD.ink.cx * s, base.y, WORD_Z);
   WORD.rise = WORD.ink.asc * s * 1.25;
