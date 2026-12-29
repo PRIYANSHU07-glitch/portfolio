@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kage — Where stillness reveals the unseen</title>
-<meta name="description" content="A five-chapter night walk through a Kyoto mountain temple. Charred cypress, lantern light and a vermilion moon, rendered live in WebGL.">
+<title>Priyanshu Dubey — Java Full Stack Developer</title>
+<meta name="description" content="Priyanshu Dubey — Java Full Stack Developer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070a'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23e0231c'/%3E%3Crect x='4' y='8' width='24' height='2.6' fill='%23dfe7e0'/%3E%3Crect x='7' y='13' width='18' height='2' fill='%23dfe7e0'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="secret-pathways-assets/fonts.css">
 <style>
@@ -194,7 +194,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .chip:hover p{ color:var(--bone-dim); }
 .chip.on .num{ color:var(--ember); }
 .chip.on b{ color:var(--bone); }
-/* the floating window: a generated Sanmon still carried over the hero */
+/* the floating window: a generated Sun Temple still carried over the hero */
 .peek{
   position:absolute; z-index:2; right:clamp(78px,11vw,190px); top:clamp(132px,25vh,238px);
   width:clamp(150px,16vw,262px); display:block;
@@ -202,7 +202,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 .peek-fr{ display:block; aspect-ratio:16/10;
   background:linear-gradient(180deg, rgba(3,6,9,.04) 24%, rgba(3,6,9,.48) 100%),
-    url('secret-pathways-assets/generated/kage-sanmon-preview.webp') center / cover no-repeat;
+    linear-gradient(transparent,transparent);
   outline:1px solid rgba(223,231,224,.16); outline-offset:-1px;
   box-shadow:0 34px 70px -30px rgba(0,0,0,.9); transition:outline-color .5s; }
 .peek:hover{ transform:translate3d(0,-5px,0); }
@@ -358,7 +358,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 /* fixed, or the gradient is measured against a 6000-pixel body box and the
    moon ends up somewhere around the curriculum table */
 .no-webgl body{ background:
-  radial-gradient(11vw 11vw at 73% 17%, rgba(232,52,28,.95), rgba(158,20,16,.62) 44%, rgba(96,12,12,.20) 64%, transparent 72%),
+  radial-gradient(11vw 11vw at 73% 17%, rgba(255,190,85,.95), rgba(232,112,42,.94) 44%, rgba(204,95,17,.28) 64%, transparent 72%),
   radial-gradient(38vw 32vw at 50% 46%, rgba(228,104,24,.40), rgba(122,42,10,.18) 54%, transparent 74%),
   radial-gradient(120% 80% at 50% 0%, rgba(120,150,158,.16), transparent 60%), #05070a;
   background-attachment:fixed; }
@@ -881,7 +881,20 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   [data-rv]{ opacity:1 !important; transform:none !important; }
   .mask-line > span,.word{ opacity:1 !important; transform:none !important; }
 }
-</style>
+
+ @font-face{font-family:Tiro;src:url('konark/tiro.ttf') format('truetype');font-display:swap}
+ .pre-jp,.jp,.path-title{font-family:Tiro,serif;letter-spacing:normal}
+ .pre-jp{font-size:20px}
+ /* Retain the original label line box and footer wrap with Tiro. */
+ .sec-head .k.jp{padding-bottom:1px}
+ .foot-base .jp{min-width:12.76em;text-align:center}
+ .path-title{color:#fff3d7;text-shadow:0 1px 4px #0d1026,0 0 10px #0d1026;display:flex;flex-direction:column;align-items:center;line-height:1.35;writing-mode:horizontal-tb}
+ .path-title span{white-space:nowrap}
+ .nav-link .alt,.les h3 em,.card-lab .jp,.sec-head .jp{font-family:Tiro,serif;letter-spacing:normal}
+ .peek-fr{background:transparent}
+ .no-webgl .peek{display:none}
+ .fg-grass,.fg-hill{filter:sepia(.24)}
+ </style>
 </head>
 <body data-layout-hero="b" data-layout-story="b" data-layout-gallery="b"
       data-layout-curriculum="b" data-layout-closing="b" data-layout-footer="b">
@@ -895,15 +908,12 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 <div id="pre">
   <div class="pre-in">
     <div class="pre-mark">
-      <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <circle cx="22" cy="24" r="9.5" stroke="#e0231c" stroke-width="1.2"/>
-        <path d="M6 12h32M9.5 17h25M22 8v28" stroke="#dfe7e0" stroke-width="1.2"/>
-      </svg>
+      <svg viewBox="0 0 44 44" fill="none" stroke="#D4A24C" width="34" height="34" aria-hidden="true"><circle cx="22" cy="22" r="19.5" stroke-width="2"/><circle cx="22" cy="22" r="16.5"/><g transform="rotate(0 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(22.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(45 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(67.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(90 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(112.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(135 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(157.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(180 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(202.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(225 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(247.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(270 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(292.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(315 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(337.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><circle cx="22" cy="22" r="4" fill="#E8702A"/></svg>
     </div>
-    <div class="pre-jp jp">影の道</div>
+    <div class="pre-jp" lang="hi">कर्म पथ</div>
     <div class="pre-bar"><i id="pre-fill"></i></div>
     <div class="pre-meta">
-      <span>Raising the mountain temple</span><b><span id="pre-pct">0</span>%</b>
+      <span>Building the Sun Temple</span><b><span id="pre-pct">0</span>%</b>
     </div>
   </div>
 </div>
@@ -911,18 +921,14 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 <!-- ============================================================ nav -->
 <header class="nav" id="nav">
   <a class="brand" href="#top" data-cursor>
-    <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
-      <circle cx="22" cy="25" r="8.6" fill="#e0231c" fill-opacity=".9"/>
-      <path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="#dfe7e0" stroke-width="1.5"/>
-      <path d="M14 35.5h16" stroke="#dfe7e0" stroke-width="1.2" stroke-opacity=".6"/>
-    </svg>
-    <span class="brand-tx"><b>PRIYANSHU</b><i>HIDDEN REALMS OF KYOTO</i></span>
+    <svg viewBox="0 0 44 44" fill="none" stroke="#D4A24C" width="34" height="34" aria-hidden="true"><circle cx="22" cy="22" r="19.5" stroke-width="2"/><circle cx="22" cy="22" r="16.5"/><g transform="rotate(0 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(22.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(45 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(67.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(90 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(112.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(135 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(157.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(180 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(202.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(225 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(247.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(270 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(292.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(315 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(337.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><circle cx="22" cy="22" r="4" fill="#E8702A"/></svg>
+    <span class="brand-tx"><b>PRIYANSHU</b><i>HIDDEN REALMS OF KONARK</i></span>
   </a>
   <nav class="nav-links" id="navlinks">
-    <a class="nav-link" href="#gate" data-cursor><span>Temples</span><span class="alt">伽藍</span></a>
-    <a class="nav-link" href="#pathways" data-cursor><span>Gardens</span><span class="alt">庭園</span></a>
-    <a class="nav-link" href="#lessons" data-cursor><span>Rituals</span><span class="alt">神事</span></a>
-    <a class="nav-link" href="#eternity" data-cursor><span>Afterlight</span><span class="alt">残光</span></a>
+    <a class="nav-link" href="#gate" data-cursor><span>Temples</span><span class="alt"></span></a>
+    <a class="nav-link" href="#pathways" data-cursor><span>Gardens</span><span class="alt"></span></a>
+    <a class="nav-link" href="#lessons" data-cursor><span>Rituals</span><span class="alt"></span></a>
+    <a class="nav-link" href="#eternity" data-cursor><span>Afterlight</span><span class="alt"></span></a>
   </nav>
   <button class="nav-burger" aria-label="Menu" data-cursor><i></i><i></i></button>
 </header>
@@ -938,7 +944,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       <span class="mask-line"><span>reveals the</span></span>
       <span class="mask-line"><span>unseen.</span></span>
     </h1>
-    <p class="hero-sub body" data-rv="up">Enter Kyoto through its quiet thresholds, where ritual,
+    <p class="hero-sub body" data-rv="up">Enter Konark through its quiet thresholds, where ritual,
       craft, and memory shape the path.</p>
   </div>
 
@@ -958,18 +964,18 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     </div>
   </div>
 
-  <a class="peek" href="#pathways" data-view="3" data-rv="fade" data-cursor aria-label="Preview: Sanmon, before the bell">
+  <a class="peek" href="#pathways" data-view="3" data-rv="fade" data-cursor aria-label="Preview: Sun Temple, before the bell">
     <!-- data-frame, or the live view is blitted over the whole anchor and
          runs on down behind the caption instead of stopping at the frame -->
     <span class="peek-fr" data-frame></span>
     <span class="peek-play"><svg viewBox="0 0 22 22" fill="none"><path d="M8 5.6 16.4 11 8 16.4z" fill="#dfe7e0"/></svg></span>
-    <span class="peek-cap"><b class="jp">山門</b><i>Sanmon — before the bell</i></span>
+    <span class="peek-cap"><b class="jp"></b><i>Sun Temple — before the bell</i></span>
   </a>
 
   <div class="word-fb" aria-hidden="true">PRIYANSHU</div>
 
   <div class="hero-side" data-rv="up">
-    <span class="v jp">影の道</span>
+    <span class="v"><span lang="hi" class="path-title"><span>कर्म</span> <span>पथ</span></span></span>
   </div>
 </section>
 
@@ -978,17 +984,17 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   <!-- foreground: the wall arrives first, the pine at the edge, the grass last -->
   <div class="fg" data-fg="gate" aria-hidden="true">
     <span class="fg-el fg-wall" data-fg-in="left">
-      <img src="secret-pathways-assets/foreground/png/temple-wall.webp" alt="" width="1536" height="884" loading="lazy" decoding="async">
+      <img src="konark/relief.svg" alt="" width="1536" height="884" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-pine" data-fg-in="right">
-      <img src="secret-pathways-assets/foreground/png/pine-tree.webp" alt="" width="1024" height="1438" loading="lazy" decoding="async">
+      <img src="konark/palm.svg" alt="" width="1024" height="1438" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-grass" data-fg-in="up">
       <img src="secret-pathways-assets/foreground/png/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
     </span>
   </div>
   <div class="sec-head" data-rv="fade">
-    <span class="k"><b>01</b> — The Sanmon</span><span class="rule"></span><span class="k jp">山門</span>
+    <span class="k"><b>01</b> — The Sun Temple</span><span class="rule"></span><span class="k jp"></span>
   </div>
   <div class="gate-grid">
     <h2 class="display h-sec" data-rv="up">Charred cypress, worn stone, one gate left open.</h2>
@@ -1019,27 +1025,27 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   <!-- foreground: the garden frames the mosaic from the sides and the two lower corners -->
   <div class="fg" data-fg="pathways" aria-hidden="true">
     <span class="fg-el fg-sakura fg-el--sway" data-fg-in="left">
-      <img src="secret-pathways-assets/foreground/png/sakura-branch.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <img src="konark/fronds.svg" alt="" width="1536" height="1024" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-leaves fg-el--sway" data-fg-in="right">
-      <img src="secret-pathways-assets/foreground/png/maple-leaves.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <img src="konark/fronds.svg" alt="" width="1536" height="1024" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-lantern" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/stone-lantern.webp" alt="" width="1024" height="1499" loading="lazy" decoding="async">
+      <img src="konark/deepa.svg" alt="" width="1024" height="1499" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-bush" data-fg-in="up">
       <img src="secret-pathways-assets/foreground/png/garden-bush.webp" alt="" width="1717" height="876" loading="lazy" decoding="async">
     </span>
   </div>
   <div class="sec-head" data-rv="fade">
-    <span class="k"><b>02</b> — Still Gardens</span><span class="rule"></span><span class="k jp">庭園</span>
+    <span class="k"><b>02</b> — Still Gardens</span><span class="rule"></span><span class="k jp"></span>
   </div>
   <div class="cards" id="cards">
     <article class="card" data-rv="up" data-project="0" data-cursor>
       <div class="card-fr" data-frame>
                 <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
         <i class="glow" style="--gx:80.2%; --gy:23.9%; --gr:22%; --gt:6.1s; --gt2:9.7s; --gc1:rgba(255,142,108,.50); --gc2:rgba(212,56,38,.24)"></i>
-        <div class="card-lab"><b>Approach</b><span class="jp">参道</span></div>
+        <div class="card-lab"><b>Approach</b><span class="jp"></span></div>
       </div>
       <div class="card-meta"><span>The long climb</span><span>01 / 03</span></div>
     </article>
@@ -1047,7 +1053,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       <div class="card-fr" data-frame>
                 <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
         <i class="glow glow--flame" style="--gx:70.5%; --gy:47.2%; --gr:14%; --gt:3.7s; --gt2:5.3s; --gc1:rgba(255,198,124,.62); --gc2:rgba(226,118,40,.30)"></i>
-        <div class="card-lab"><b>Lanterns</b><span class="jp">灯籠</span></div>
+        <div class="card-lab"><b>Lanterns</b><span class="jp"></span></div>
       </div>
       <div class="card-meta"><span>Lantern court</span><span>02 / 03</span></div>
     </article>
@@ -1055,7 +1061,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       <div class="card-fr" data-frame>
                 <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
         <i class="glow" style="--gx:48.0%; --gy:16.8%; --gr:20%; --gt:7.3s; --gt2:11.2s; --gc1:rgba(255,138,104,.52); --gc2:rgba(208,54,36,.24)"></i>
-        <div class="card-lab"><b>Moonwater</b><span class="jp">月影</span></div>
+        <div class="card-lab"><b>Moonwater</b><span class="jp"></span></div>
       </div>
       <div class="card-meta"><span>The wet court</span><span>03 / 03</span></div>
     </article>
@@ -1067,7 +1073,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   <!-- foreground: a low periphery for the atlas — wall fragment, basalt, one stand of grass -->
   <div class="fg" data-fg="lessons" aria-hidden="true">
     <span class="fg-el fg-wall fg-el--flip" data-fg-in="right">
-      <img src="secret-pathways-assets/foreground/png/temple-wall.webp" alt="" width="1536" height="884" loading="lazy" decoding="async">
+      <img src="konark/relief.svg" alt="" width="1536" height="884" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-stones" data-fg-in="up">
       <img src="secret-pathways-assets/foreground/png/basalt-stones.webp" alt="" width="1536" height="996" loading="lazy" decoding="async">
@@ -1077,7 +1083,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     </span>
   </div>
   <div class="sec-head" data-rv="fade">
-    <span class="k"><b>03</b> — Sacred Craft</span><span class="rule"></span><span class="k jp">手業</span>
+    <span class="k"><b>03</b> — Sacred Craft</span><span class="rule"></span><span class="k jp"></span>
   </div>
   <div class="cur-head">
     <h2 class="display h-sec" data-rv="up">Five chapters. Ninety minutes. One quiet mind.</h2>
@@ -1087,31 +1093,31 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   <div class="cur" id="cur">
     <div class="les" data-les="0" data-cursor>
       <span class="k">01</span>
-      <h3>The Hidden Gate<em class="jp">山門</em></h3>
+      <h3>The Hidden Gate<em class="jp"></em></h3>
       <p>Why a gate is a sentence, and what you agree to when you walk under one.</p>
       <span class="t">14 min</span><i class="bar"></i>
     </div>
     <div class="les" data-les="1" data-cursor>
       <span class="k">02</span>
-      <h3>Borrowed Scenery<em class="jp">借景</em></h3>
+      <h3>Borrowed Scenery<em class="jp"></em></h3>
       <p>Shakkei: composing with a mountain you will never own.</p>
       <span class="t">18 min</span><i class="bar"></i>
     </div>
     <div class="les" data-les="2" data-cursor>
       <span class="k">03</span>
-      <h3>Charred Cypress<em class="jp">焼杉</em></h3>
+      <h3>Charred Cypress<em class="jp"></em></h3>
       <p>Yakisugi: burning a board black so the weather will let it live.</p>
       <span class="t">21 min</span><i class="bar"></i>
     </div>
     <div class="les" data-les="3" data-cursor>
       <span class="k">04</span>
-      <h3>Lantern Light<em class="jp">灯籠</em></h3>
+      <h3>Lantern Light<em class="jp"></em></h3>
       <p>How a single ember decides the scale of everything around it.</p>
       <span class="t">17 min</span><i class="bar"></i>
     </div>
     <div class="les" data-les="4" data-cursor>
       <span class="k">05</span>
-      <h3>The Vermilion Moon<em class="jp">朱月</em></h3>
+      <h3>The Rising Sun<em class="jp"></em></h3>
       <p>Why the moon burns red over the valley, and what the garden does with it.</p>
       <span class="t">22 min</span><i class="bar"></i>
     </div>
@@ -1126,13 +1132,13 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       <img src="secret-pathways-assets/foreground/png/hill.webp" alt="" width="1774" height="887" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-ruins" data-fg-in="left">
-      <img src="secret-pathways-assets/foreground/png/shrine-ruins.webp" alt="" width="1536" height="1001" loading="lazy" decoding="async">
+      <img src="konark/relief.svg" alt="" width="1536" height="1001" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-grass" data-fg-in="up">
       <img src="secret-pathways-assets/foreground/png/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-sakura" data-fg-in="left">
-      <img src="secret-pathways-assets/foreground/png/sakura-branch.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <img src="konark/fronds.svg" alt="" width="1536" height="1024" loading="lazy" decoding="async">
     </span>
   </div>
   <div class="eyebrow" data-rv="fade">Chapter 04 — Afterlight</div>
@@ -1161,15 +1167,12 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   </div>
   <div class="foot-grid">
     <div class="foot-brand">
-      <svg viewBox="0 0 44 44" fill="none" width="34" height="34" aria-hidden="true">
-        <circle cx="22" cy="25" r="8.6" fill="#e0231c" fill-opacity=".9"/>
-        <path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="#dfe7e0" stroke-width="1.5"/>
-      </svg>
-      <p>A five-chapter night walk through a Kyoto mountain temple. Three illustrated garden field notes
+      <svg viewBox="0 0 44 44" fill="none" stroke="#D4A24C" width="34" height="34" aria-hidden="true"><circle cx="22" cy="22" r="19.5" stroke-width="2"/><circle cx="22" cy="22" r="16.5"/><g transform="rotate(0 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(22.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(45 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(67.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(90 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(112.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(135 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(157.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(180 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(202.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(225 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(247.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(270 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(292.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><g transform="rotate(315 22 22)"><path d="M22 6V20" stroke-width="2"/><circle cx="22" cy="12" r="2.2" fill="#b7793f"/></g><g transform="rotate(337.5 22 22)"><path d="M22 6V20" stroke-width="0.9"/></g><circle cx="22" cy="22" r="4" fill="#E8702A"/></svg>
+      <p>A five-chapter night walk through a Konark mountain temple. Three illustrated garden field notes
         sit inside a live Three.js sanctuary.</p>
     </div>
     <div><h4>Chapters</h4><ul>
-      <li><a href="#gate" data-cursor>The Sanmon</a></li>
+      <li><a href="#gate" data-cursor>The Sun Temple</a></li>
       <li><a href="#pathways" data-cursor>Still Gardens</a></li>
       <li><a href="#lessons" data-cursor>Sacred Craft</a></li>
       <li><a href="#eternity" data-cursor>Afterlight</a></li>
@@ -1188,8 +1191,8 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   </div>
   <div class="foot-base">
     <span>© 2026 Kage — Kage no Michi</span>
-    <span class="jp">静けさは一つの技である</span>
-    <span>WebGL · Onest · Kyoto</span>
+    <span class="jp">कर्म पथ</span>
+    <span>WebGL · Onest · Konark</span>
   </div>
 </footer>
 
@@ -1205,7 +1208,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 <script src="secret-pathways-assets/three.min.js"></script>
 <script>
 /* =====================================================================
-   KAGE — a live Kyoto mountain temple, after dark.
+   KAGE — a live Konark mountain temple, after dark.
    Everything on this page is generated at runtime: no photographs,
    no video, no external assets beyond three.js and two subset fonts.
    ===================================================================== */
@@ -1737,37 +1740,78 @@ function texShoji() {
 }
 
 /* one maple leaf, white on transparent — tinted per instance */
-function texLeaf() {
-  const S = 128, c = cvs(S, S), x = c.getContext('2d');
-  x.translate(S / 2, S * .92); x.scale(S / 2.2, -S / 2.2);
-  x.beginPath();
-  const lobes = 5, spread = 1.9;
-  for (let i = 0; i < lobes; i++) {
-    const a = -spread / 2 + spread * (i / (lobes - 1)) + Math.PI / 2;
-    const len = i === 2 ? .96 : (i === 1 || i === 3 ? .82 : .60);
-    const wob = .17;
-    x.moveTo(0, .02);
-    x.lineTo(Math.cos(a - wob) * len * .55, Math.sin(a - wob) * len * .55);
-    x.lineTo(Math.cos(a) * len, Math.sin(a) * len);
-    x.lineTo(Math.cos(a + wob) * len * .55, Math.sin(a + wob) * len * .55);
-    x.closePath();
-  }
-  x.fillStyle = '#fff'; x.fill();
-  x.lineWidth = .05; x.strokeStyle = '#fff'; x.stroke();
-  x.setTransform(1, 0, 0, 1, 0, 0);
-  x.globalCompositeOperation = 'destination-out';
-  const rnd = mulberry32(3);
-  for (let i = 0; i < 40; i++) { x.beginPath(); x.arc(rnd() * S, rnd() * S, rnd() * 3, 0, TAU); x.fill(); }
-  return c;
+function texLeaf(){
+ const c=cvs(128,128),x=c.getContext('2d')
+ x.fillStyle='#fff'
+ x.beginPath();x.moveTo(60,119);x.bezierCurveTo(49,74,14,20,45,18)
+ x.quadraticCurveTo(51,4,65,16);x.quadraticCurveTo(84,6,87,24)
+ x.bezierCurveTo(112,36,63,86,65,119);x.fill()
+ return c
+}
+function texMoon(){
+ const c=cvs(512,512),x=c.getContext('2d')
+ const g=x.createLinearGradient(0,0,0,512)
+ g.addColorStop(0,'#E8702A');g.addColorStop(.48,'#ed7522');g.addColorStop(1,'#ffde75')
+ x.fillStyle=g;x.beginPath();x.arc(256,256,254,0,TAU);x.fill()
+ return c
+}
+// Split pinnate leaves, drawn once per atlas. The same sway and wind phases
+// as the original canopy are applied to the palm crowns.
+function frond(x,X,Y,ang,L,width){
+ x.save();x.translate(X,Y);x.rotate(ang);x.scale(L/300,width/100)
+ x.strokeStyle='#64582f';x.lineWidth=3;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(150,-83,300,60);x.stroke()
+ for(let i=0;i<37;i++){
+   const u=i/37,a=u*300,b=-166*u+226*u*u
+   const h=(.28+Math.sin(u*3.14))*(1+.17*Math.sin(i*78))
+   for(const sign of [-1,1]){
+     x.fillStyle=sign>0?(i%2?'#364733':'#293c2c'):(i%2?'#657144':'#485637')
+     x.beginPath();x.moveTo(a,b)
+     x.quadraticCurveTo(a+29,b+sign*26*h,a+42*h,b+(sign*37+32)*h+u*22)
+     x.quadraticCurveTo(a+27,b+sign*13*h,a+6,b+1);x.fill()
+   }
+ }
+ x.restore()
+}
+function texBranchCutout(){
+ const c=cvs(1024,680),x=c.getContext('2d')
+ x.translate(1024,0);x.scale(-1,1)
+ for(let i=0;i<6;i++)frond(x,0,526,-.36+i*.21,415-i*16,220)
+ return c
+}
+function buildMaple(seed,x,z,scale){
+ const rnd=mulberry32(seed),g=new THREE.Group()
+ const h=9+rnd()*3,bend=-Math.sign(x)*(1.05+rnd())
+ const trunk=[]
+ for(let i=0;i<24;i++){
+   const u=i/24
+   trunk.push(new THREE.CylinderGeometry(.19-.085*u,.24-.11*u,h/23,9)
+     .rotateZ(-Math.atan(2*bend*u/h)).translate(bend*u*u,h*u,0))
+ }
+ g.add(new THREE.Mesh(mergeGeos(trunk),new THREE.MeshBasicMaterial({color:0x523521})))
+ const map=lib('frond',()=>{const c=cvs(512,256);frond(c.getContext('2d'),6,94,0,431,145);return tx(c)})
+ const mat=new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide,alphaTest:.35,color:0xb5b995})
+ const geo=new THREE.PlaneGeometry(5.2,2.6).translate(2.54,-.34,0)
+ const crown=new THREE.InstancedMesh(geo,mat,17)
+ const tmp=new THREE.Object3D()
+ for(let i=0;i<17;i++){
+   tmp.position.set(bend,h-.19,0)
+   tmp.rotation.set(.15,i*2.4,(i%5)*.32-.52,'YXZ')
+   tmp.scale.setScalar(.65+.45*rnd());tmp.updateMatrix();crown.setMatrixAt(i,tmp.matrix)
+ }
+ mat.onBeforeCompile=sh=>{
+   sh.uniforms.uT=WORLD.uT
+   sh.vertexShader='uniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+   '#include <begin_vertex>\nfloat ph=instanceMatrix[3].x*1.7+instanceMatrix[3].z*1.3+instanceMatrix[3].y*.7;transformed.x+=sin(uT*1.35+ph)*.055;transformed.z+=cos(uT*1.05+ph*1.3)*.045;')
+ }
+ g.add(crown);g.scale.setScalar(scale);g.position.set(x,0,z);scene.add(g)
+ return g
 }
 
-/* the night sky itself: black at altitude, going to the fog colour at the
-   horizon so the backdrop and the depth cue meet without a seam */
 function texSky() {
   const W = 512, H = 512, c = cvs(W, H), x = c.getContext('2d');
   const g = x.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, 'rgb(6,10,15)');    g.addColorStop(.34, 'rgb(13,22,31)');
-  g.addColorStop(.66, 'rgb(17,26,34)'); g.addColorStop(.88, 'rgb(24,35,42)');
+  g.addColorStop(0, '#090b21');    g.addColorStop(.34, '#0D1026');
+  g.addColorStop(.66, '#28274d'); g.addColorStop(.88, '#96503d');
   g.addColorStop(1, 'rgb(14,22,28)');
   x.fillStyle = g; x.fillRect(0, 0, W, H);
   /* cloud, and a low warm bloom off the valley behind the ridge */
@@ -1873,147 +1917,6 @@ function texRoof() {
    as an orange (blue well under green) is what makes a CG moon read as a
    fireball, and that is what this was doing. The disc is authored here in
    near-neutral albedo and the colour is applied once, on the material. */
-function texMoon() {
-  const S = 512, c = cvs(S, S), x = c.getContext('2d');
-  const R = S / 2 - 1, rnd = mulberry32(91);
-  const px = (u, v) => [S / 2 + u * R, S / 2 + v * R];        /* disc coords */
-
-  x.beginPath(); x.arc(S / 2, S / 2, R, 0, TAU); x.closePath();
-  x.save(); x.clip();
-
-  /* highland base. The reference disc is very slightly brighter at the limb,
-     not darker — during totality the rim keeps its forward scatter — so this
-     ramp opens outward instead of falling off. */
-  const g = x.createRadialGradient(S * .46, S * .44, S * .05, S / 2, S / 2, R);
-  g.addColorStop(0, 'rgb(150,150,150)'); g.addColorStop(.55, 'rgb(158,158,158)');
-  g.addColorStop(.86, 'rgb(178,178,178)'); g.addColorStop(1, 'rgb(196,196,196)');
-  x.fillStyle = g; x.fillRect(0, 0, S, S);
-
-  /* fine highland mottle */
-  x.globalCompositeOperation = 'overlay'; x.globalAlpha = .5;
-  x.drawImage(fbmCanvas(256, 256, 517, 6, 4, 1.1), 0, 0, S, S);
-  x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
-
-  /* --- 1 · the maria, at their near-side places (u right, v down) --------- */
-  const seas = [
-    [-.52, -.06, .46, .80],   /* Oceanus Procellarum */
-    [-.26, -.38, .31, .92],   /* Imbrium             */
-    [ .13, -.31, .20, .88],   /* Serenitatis         */
-    [ .30, -.08, .23, .84],   /* Tranquillitatis     */
-    [ .45,  .12, .15, .78],   /* Fecunditatis        */
-    [ .27,  .27, .12, .74],   /* Nectaris            */
-    [ .57, -.30, .12, .95],   /* Crisium, the one that stands on its own */
-    [-.27,  .30, .19, .70],   /* Nubium              */
-    [-.47,  .25, .13, .72],   /* Humorum             */
-  ];
-  const sea = cvs(S, S), sx = sea.getContext('2d');
-  seas.forEach(([u, v, rad, dk]) => {
-    /* a basin is a cluster of lobes, never a circle */
-    for (let i = 0; i < 22; i++) {
-      const a = rnd() * TAU, off = rnd() * rad * .66;
-      const [bx, by] = px(u + Math.cos(a) * off, v + Math.sin(a) * off * .8);
-      const rr = rad * R * (.30 + rnd() * .46);
-      const bg = sx.createRadialGradient(bx, by, rr * .2, bx, by, rr);
-      bg.addColorStop(0, 'rgba(0,0,0,' + (dk * .14).toFixed(3) + ')');
-      bg.addColorStop(1, 'rgba(0,0,0,0)');
-      sx.fillStyle = bg; sx.beginPath(); sx.arc(bx, by, rr, 0, TAU); sx.fill();
-    }
-  });
-  /* a sea is dark, not black: the real mare/highland contrast is about 4:3,
-     and anything heavier turns the disc into a skull */
-  x.save(); x.filter = 'blur(9px)'; x.globalAlpha = .90;
-  x.drawImage(sea, 0, 0); x.restore();
-  /* mottle riding on top of the basins so their floors are not flat washes */
-  x.globalCompositeOperation = 'overlay'; x.globalAlpha = .18;
-  x.drawImage(fbmCanvas(256, 256, 811, 4, 11, 1.2), 0, 0, S, S);
-  x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
-
-  /* --- 2 · ray systems, thrown clear across the disc ---------------------- */
-  const ray = cvs(S, S), rx2 = ray.getContext('2d');
-  [[-.10, .54, 150, 1], [-.28, -.07, 80, .6], [-.46, -.04, 60, .45]].forEach(([u, v, n, str]) => {
-    const [ox, oy] = px(u, v);
-    for (let i = 0; i < n; i++) {
-      const a = rnd() * TAU, len = R * (.30 + rnd() * rnd() * 1.3);
-      /* start clear of the crater — rays converging on a point read as a
-         lens flare, and the real ones begin outside the ejecta blanket */
-      const t0 = R * (.08 + rnd() * .06);
-      const p0 = [ox + Math.cos(a) * t0, oy + Math.sin(a) * t0];
-      const p1 = [ox + Math.cos(a) * len, oy + Math.sin(a) * len];
-      const rg = rx2.createLinearGradient(p0[0], p0[1], p1[0], p1[1]);
-      rg.addColorStop(0, 'rgba(255,255,255,' + (.085 * str).toFixed(3) + ')');
-      rg.addColorStop(.4, 'rgba(255,255,255,' + (.055 * str).toFixed(3) + ')');
-      rg.addColorStop(1, 'rgba(255,255,255,0)');
-      rx2.strokeStyle = rg; rx2.lineWidth = .8 + rnd() * 2.4; rx2.lineCap = 'round';
-      rx2.beginPath(); rx2.moveTo(p0[0], p0[1]);
-      rx2.quadraticCurveTo(ox + Math.cos(a + .06) * len * .55, oy + Math.sin(a + .06) * len * .55,
-                           p1[0], p1[1]);
-      rx2.stroke();
-    }
-  });
-  x.save(); x.filter = 'blur(2.4px)'; x.globalCompositeOperation = 'lighter';
-  x.globalAlpha = .62; x.drawImage(ray, 0, 0); x.restore();
-
-  /* --- 3 · the crater field ----------------------------------------------
-     A crater is not a ring. Stroked with a gradient running across it, the
-     same circle gives a rim lit on the sun side and thrown into shadow on the
-     other — which is the read — where a radial ring gives a bubble. */
-  const inSea = (u, v) => seas.some(([su, sv, rad]) =>
-    Math.hypot(u - su, (v - sv) * 1.15) < rad * .82);
-  for (let i = 0; i < 620; i++) {
-    const a = rnd() * TAU, rr = Math.sqrt(rnd()) * .97;
-    const u = Math.cos(a) * rr, v = Math.sin(a) * rr;
-    /* the seas are young and nearly unmarked — that contrast is the point */
-    if (inSea(u, v) && rnd() > .12) continue;
-    const [cx2, cy] = px(u, v);
-    const big = rnd() > .975;
-    const r = (1 + rnd() * rnd() * rnd() * (big ? 34 : 11)) * (S / 512);
-    const fade = .55 + .45 * Math.sqrt(Math.max(0, 1 - rr * rr));   /* limb falloff */
-    /* foreshortened toward the limb, like anything on a sphere */
-    const sq = Math.sqrt(Math.max(0, 1 - rr * rr)) * .72 + .28;
-    x.save(); x.translate(cx2, cy); x.rotate(Math.atan2(v, u)); x.scale(sq, 1);
-    x.rotate(-Math.atan2(v, u));                       /* keep the sun direction */
-    const rimW = Math.max(.8, r * .26);
-    const lg = x.createLinearGradient(-r, -r, r, r);   /* sun sits up-left */
-    lg.addColorStop(0, 'rgba(255,255,255,' + (.34 * fade).toFixed(3) + ')');
-    lg.addColorStop(.5, 'rgba(255,255,255,0)');
-    lg.addColorStop(1, 'rgba(0,0,0,' + (.38 * fade).toFixed(3) + ')');
-    x.strokeStyle = lg; x.lineWidth = rimW;
-    x.beginPath(); x.arc(0, 0, Math.max(.6, r - rimW * .5), 0, TAU); x.stroke();
-    if (r > 3) {                                        /* the floor it encloses */
-      const fg = x.createLinearGradient(-r, -r, r, r);
-      fg.addColorStop(0, 'rgba(0,0,0,' + (.21 * fade).toFixed(3) + ')');
-      fg.addColorStop(1, 'rgba(255,255,255,' + (.07 * fade).toFixed(3) + ')');
-      x.fillStyle = fg; x.beginPath(); x.arc(0, 0, r - rimW, 0, TAU); x.fill();
-    }
-    if (r > 13) {                                       /* central peak */
-      x.fillStyle = 'rgba(255,255,255,' + (.14 * fade).toFixed(3) + ')';
-      x.beginPath(); x.arc(-r * .04, -r * .04, r * .11, 0, TAU); x.fill();
-    }
-    x.restore();
-  }
-
-  /* surface tooth: genuinely fine, or it just adds another layer of cloud
-     and the basins disappear under it */
-  x.globalCompositeOperation = 'overlay'; x.globalAlpha = .13;
-  x.drawImage(fbmCanvas(S, S, 977, 2, 210, 1.3), 0, 0, S, S);
-  x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
-
-  /* the terminator side: the disc is not lit dead-on */
-  const sh = x.createRadialGradient(S * .40, S * .38, S * .18, S * .52, S * .56, S * .72);
-  sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.30)');
-  x.fillStyle = sh; x.fillRect(0, 0, S, S);
-  x.restore();
-
-  /* a one-pixel feather on the limb so it is a moon in air, not a cut disc */
-  const fe = x.createRadialGradient(S / 2, S / 2, R - 2.5, S / 2, S / 2, R);
-  fe.addColorStop(0, 'rgba(0,0,0,1)'); fe.addColorStop(1, 'rgba(0,0,0,0)');
-  x.globalCompositeOperation = 'destination-in';
-  x.fillStyle = fe; x.fillRect(0, 0, S, S);
-  x.globalCompositeOperation = 'source-over';
-  return c;
-}
-
-/* soft round falloff — haze, embers, glows */
 function texGlow(inner, mid) {
   const S = 256, c = cvs(S, S), x = c.getContext('2d');
   const g = x.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
@@ -2116,7 +2019,7 @@ function texGrassCutout(seed, opt) {
     const open = Math.pow(1 - b.depth, 1.35);
     let l = .10 + .46 * open + .34 * ndl * open;
     const warm = sat(open * 1.25 - .42) * (opt.warm !== undefined ? opt.warm : 1);
-    const r = (10 + 78 * l + 44 * warm) * (opt.tintR || 1);
+    const r = (14 + 85 * l + 57 * warm) * (opt.tintR || 1);
     const g = (16 + 106 * l + 24 * warm) * (opt.tintG || 1);
     const bl = (12 + 80 * l + 16 * warm) * (opt.tintB || 1);
     x.fillStyle = hex(r, g, bl);
@@ -2205,54 +2108,6 @@ function texRockCutout(seed, opt) {
 }
 
 /* a maple bough leaning into the top of frame */
-function texBranchCutout(seed) {
-  const W = 1536, H = 1024;
-  const c = cvs(W, H), x = c.getContext('2d');
-  const rnd = mulberry32(seed);
-  const leaves = [];
-
-  function bough(px, py, ang, len, wid, depth) {
-    const steps = 7;
-    let cx2 = px, cy = py, a = ang;
-    x.beginPath(); x.moveTo(cx2, cy);
-    for (let s = 0; s < steps; s++) {
-      a += (rnd() - .5) * .30;
-      cx2 += Math.cos(a) * len / steps; cy += Math.sin(a) * len / steps;
-      x.lineTo(cx2, cy);
-    }
-    x.lineCap = 'round'; x.lineWidth = wid;
-    x.strokeStyle = 'rgba(' + (26 + depth * 5 | 0) + ',' + (22 + depth * 4 | 0) + ',' + (22 + depth * 4 | 0) + ',1)';
-    x.stroke();
-    if (depth < 4 && len > 34) {
-      const k = depth === 0 ? 3 : 2;
-      for (let i = 0; i < k; i++) bough(cx2, cy, a + (rnd() - .5) * 1.25, len * (.58 + rnd() * .18), wid * .58, depth + 1);
-    } else {
-      for (let i = 0; i < 9; i++)
-        leaves.push([cx2 + (rnd() - .5) * 78, cy + (rnd() - .5) * 78, rnd() * TAU, 12 + rnd() * 20, rnd()]);
-    }
-  }
-  bough(W * 1.02, H * .06, Math.PI * .78, 420, 26, 0);
-  bough(W * .86, -H * .02, Math.PI * .62, 330, 18, 1);
-
-  const leafImg = texLeaf();
-  const tint = cvs(128, 128), tx = tint.getContext('2d');
-  leaves.forEach(l => {
-    tx.clearRect(0, 0, 128, 128);
-    tx.drawImage(leafImg, 0, 0);
-    tx.globalCompositeOperation = 'source-in';
-    const v = l[4];
-    tx.fillStyle = hex(96 + v * 96, 14 + v * 22, 16 + v * 18);
-    tx.fillRect(0, 0, 128, 128);
-    tx.globalCompositeOperation = 'source-over';
-    x.save(); x.translate(l[0], l[1]); x.rotate(l[2]);
-    x.globalAlpha = .78 + v * .22;
-    x.drawImage(tint, -l[3], -l[3], l[3] * 2, l[3] * 2);
-    x.restore();
-  });
-  x.globalAlpha = 1;
-  return c;
-}
-/* ================================================================= 4 · gl */
 const canvas = document.getElementById('gl');
 /* The layout viewport, not the window. On mobile `innerWidth` follows the
    initial containing block, which can run wider than the visual viewport —
@@ -2296,7 +2151,7 @@ function initGL() {
      moved the hall by 0.18 of a luminance unit, the fog colour moves it
      properly. And it reaches by distance, so the foreground does not
      follow it down. */
-  scene.fog = new THREE.FogExp2(0x050a0e, 0.0168);
+  scene.fog = new THREE.FogExp2(0x0D1026, 0.0168);
   scene.background = new THREE.Color(0x060a0d);
   camera = new THREE.PerspectiveCamera(36, vpW() / vpH(), .35, 220);
   scene.add(camera);
@@ -2499,7 +2354,7 @@ function buildShell() {
 
   /* the sky, hung far enough back that the whole frustum sits inside it */
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(360, 190),
-    new THREE.MeshBasicMaterial({ color: hdr(.60, .70, .80), map: tx(texSky()),
+    new THREE.MeshBasicMaterial({ color: hdr(1.06, 1.10, 1.18), map: tx(texSky()),
       depthWrite: false, fog: false, toneMapped: false }));
   sky.position.set(0, 62, -108); sky.renderOrder = 0; scene.add(sky);
   WORLD.sky = sky;
@@ -2571,124 +2426,122 @@ function buildShell() {
 }
 
 /* ------------------------------------------------------- the worship hall
-   A two-storey Sanmon on the podium at the head of the flight: charred
+   A two-storey Sun Temple on the podium at the head of the flight: charred
    timber, two flaring tiled roofs, a bracket band under each eave, and a
    ground floor lit from inside so the lattice reads as the only warm thing
    for two hundred metres.                                                 */
-function buildTemple() {
-  const g = new THREE.Group();
-  /* One board library, sampled at two scales: the hall's flanks want the grain
-     long and lying down, the columns want it running their own length. */
-  const timber = surface(wallWood(), [4, 1.6], { color: 0x565150, normal: 1.5 });
-  const post   = surface(postWood(), [1.1, 1.0], { color: 0x8a746d, normal: 1.05, metalness: .03 });
-  const gold   = new THREE.MeshStandardMaterial({ color: 0x8f6f2e, roughness: .38, metalness: .78 });
-  const rf = lib('roof', () => texRoof());
-  /* Nearly a silhouette: the roof carries almost no colour of its own, and
-     what reads on it is relief rather than tone — so the normal goes up as
-     the albedo comes down. */
-  const tileMat = surface(rf, [1, 1], { color: 0x2b343a, roughness: .74, metalness: .10, normal: 1.4 });
-  /* the paper the lamps burn through — the only thing in the hall that is
-     allowed to be bright, and even then only just above white */
-  const paper = new THREE.MeshBasicMaterial({ color: hdr(1.06, .48, .18), fog: true, toneMapped: false });
-  const grid  = new THREE.MeshBasicMaterial({ map: tx(texShoji()), transparent: true,
-    depthWrite: false, fog: true });
-  WORLD.paper = paper;
-
-  /* one lit bay: a glowing sheet with a lattice hung just in front of it */
-  function bay(w, h, x, y, z) {
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), paper);
-    p.position.set(x, y, z); g.add(p);
-    const s = new THREE.Mesh(new THREE.PlaneGeometry(w, h), grid);
-    s.position.set(x, y, z + .06); s.renderOrder = 3; g.add(s);
-  }
-  /* The block-and-arm band that carries every eave. The pieces are merged, so
-     they carry absolute coordinates — TEMPLE_Z has to go in here, not on the
-     mesh, or the whole band ends up hanging in the air by the camera. */
-  function brackets(halfW, halfD, y, step) {
-    const parts = [];
-    for (let x = -halfW; x <= halfW + 1e-3; x += step) {
-      [-halfD, halfD].forEach(dz => {
-        parts.push(new THREE.BoxGeometry(.34, .46, .34).translate(x, y, TEMPLE_Z + dz));
-        parts.push(new THREE.BoxGeometry(.92, .17, .24).translate(x, y + .30, TEMPLE_Z + dz));
-      });
-    }
-    for (let dz = -halfD + step; dz < halfD - 1e-3; dz += step) {
-      [-halfW, halfW].forEach(x => {
-        parts.push(new THREE.BoxGeometry(.34, .46, .34).translate(x, y, TEMPLE_Z + dz));
-        parts.push(new THREE.BoxGeometry(.24, .17, .92).translate(x, y + .30, TEMPLE_Z + dz));
-      });
-    }
-    const m = new THREE.Mesh(mergeGeos(parts), post);
-    m.castShadow = false; g.add(m);
-  }
-
-  const F = PODIUM;                                   /* the hall's floor level */
-
-  /* ---- ground storey: six bays of lit lattice between charred columns --- */
-  const core = new THREE.Mesh(new THREE.BoxGeometry(13.6, 5.0, 8.2), timber);
-  core.position.set(0, F + 2.5, TEMPLE_Z); core.castShadow = true; g.add(core);
-  for (let i = 0; i < 5; i++) {
-    const x = -5.6 + i * 2.8;
-    bay(1.55, 2.5, x, F + 2.6, TEMPLE_Z + 4.16);
-  }
-  for (let i = 0; i < 6; i++) {
-    const c = new THREE.Mesh(new THREE.CylinderGeometry(.30, .34, 5.0, 14), post);
-    c.position.set(-7.0 + i * 2.8, F + 2.5, TEMPLE_Z + 4.24); c.castShadow = true; g.add(c);
-  }
-  const sill = new THREE.Mesh(new THREE.BoxGeometry(14.6, .40, 8.9), post);
-  sill.position.set(0, F + .20, TEMPLE_Z); g.add(sill);
-  brackets(7.0, 4.4, F + 5.15, 1.40);
-
-  /* ---- the pent roof over the ground storey ---------------------------- */
-  const lower = new THREE.Mesh(roofGeo(9.6, 6.4, 3.2, 2.9, .40, .26), tileMat);
-  lower.position.set(0, F + 5.6, TEMPLE_Z); lower.castShadow = true; g.add(lower);
-
-  /* ---- upper storey: railed gallery, dark boards, the temple's name ----- */
-  const up = new THREE.Mesh(new THREE.BoxGeometry(10.0, 3.4, 6.0), timber);
-  up.position.set(0, F + 9.4, TEMPLE_Z); up.castShadow = true; g.add(up);
-  const deck = new THREE.Mesh(new THREE.BoxGeometry(12.4, .26, 8.4), post);
-  deck.position.set(0, F + 7.72, TEMPLE_Z); g.add(deck);
-  [.10, .94].forEach(dy => [4.2, -4.2].forEach(dz => {
-    const r = new THREE.Mesh(new THREE.BoxGeometry(12.4, .17, .17), post);
-    r.position.set(0, F + 7.85 + dy, TEMPLE_Z + dz); g.add(r);
-  }));
-  for (let i = 0; i <= 16; i++) {
-    const b = new THREE.Mesh(new THREE.BoxGeometry(.10, 1.05, .10), post);
-    b.position.set(-6.2 + i * .775, F + 8.42, TEMPLE_Z + 4.2); g.add(b);
-  }
-  for (let i = 0; i < 4; i++)
-    bay(1.0, 1.35, -4.5 + i * 3.0, F + 9.5, TEMPLE_Z + 3.06);
-  /* the plaque */
-  const plq = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.30, .16), gold);
-  plq.position.set(0, F + 9.7, TEMPLE_Z + 3.12); g.add(plq);
-  const plqIn = new THREE.Mesh(new THREE.BoxGeometry(1.52, .98, .18), timber);
-  plqIn.position.set(0, F + 9.7, TEMPLE_Z + 3.16); g.add(plqIn);
-  brackets(5.2, 3.3, F + 11.2, 1.30);
-
-  /* ---- the main roof: the silhouette the whole page hangs on ----------- */
-  const upper = new THREE.Mesh(roofGeo(10.8, 7.2, 3.6, 5.2, .48, .26), tileMat);
-  upper.position.set(0, F + 11.7, TEMPLE_Z); upper.castShadow = true; g.add(upper);
-  const ridge = new THREE.Mesh(new THREE.BoxGeometry(7.6, .60, 1.05), tileMat);
-  ridge.position.set(0, F + 17.10, TEMPLE_Z); g.add(ridge);
-  [-1, 1].forEach(s => {
-    const oni = new THREE.Mesh(new THREE.ConeGeometry(.46, 1.15, 4), tileMat);
-    oni.position.set(s * 3.9, F + 17.6, TEMPLE_Z); oni.rotation.y = Math.PI / 4; g.add(oni);
-  });
-  WORLD.templeTop = F + 18.2;
-
-  /* ---- the two flanking wings, lit the same way ------------------------ */
-  [-1, 1].forEach(s => {
-    const w = new THREE.Mesh(new THREE.BoxGeometry(7.6, 3.4, 5.2), timber);
-    w.position.set(s * 10.6, F + 1.7, TEMPLE_Z + 1.4); w.castShadow = true; g.add(w);
-    for (let i = 0; i < 3; i++)
-      bay(1.3, 1.6, s * 10.6 + (i - 1) * 2.4, F + 1.8, TEMPLE_Z + 4.06);
-    const r = new THREE.Mesh(roofGeo(5.0, 4.0, 1.4, 1.9, .32, .26), tileMat);
-    r.position.set(s * 10.6, F + 3.4, TEMPLE_Z + 1.4); r.castShadow = true; g.add(r);
-  });
-
-  scene.add(g); WORLD.temple = g;
-
-  /* the glow the hall pushes out over its own steps */
+// Konark jagamohana. Geometry is merged by stone finish, not by individual carving.
+function stonework(parent){
+ const bins=new Map()
+ function piece(geo,x,y,z,tone){
+   if(!bins.has(tone))bins.set(tone,[])
+   bins.get(tone).push(geo.translate(x,y,z))
+ }
+ function slab(x,y,z,w,h,d,tone=1){piece(new THREE.BoxGeometry(w,h,d),x,y,z,tone)}
+ function drum(x,y,z,low,high,h,tone=1,n=12){piece(new THREE.CylinderGeometry(high,low,h,n).rotateY(Math.PI/n),x,y,z,tone)}
+ function pillar(x,y,z,h,r){
+   drum(x,y+h*.5,z,r,r*.86,h*.92,1,8)
+   for(const [p,size,thick,m] of [[.05,1.45,.1,0],[.135,1.31,.07,2],[.22,1.06,.07,0],[.3,1.16,.04,2],[.69,1,.04,2],[.78,1.1,.06,0],[.84,1.28,.05,2],[.91,1.48,.09,1],[.97,1.82,.06,2]]){
+     if(p===.05||p===.97)slab(x,y+h*p,z,r*size*2,h*thick,r*size*2,m)
+     else drum(x,y+h*p,z,r*size,r*size,h*thick,m,8)
+   }
+ }
+ function wheel(x,y,z,r){
+   function ring(rad,width,depth,tone){
+     piece(new THREE.TorusGeometry(r*rad,r*width,8,64),x,y,z+r*depth,tone)
+   }
+   function boss(px,py,rad,depth,tone){
+     piece(new THREE.CylinderGeometry(rad*.89,rad,rad*.52,12).rotateX(Math.PI/2),px,py,z+depth,tone)
+   }
+   // Eight major spokes with carved medallions, alternating with eight slim spokes.
+   boss(x,y,r*.99,-.31*r,4)
+   ring(.98,.055,0,1);ring(.91,.069,.035,2);ring(.831,.022,.047,3)
+   for(let j=0;j<64;j++){
+     const a=j*TAU/64,c=Math.cos(a),s=Math.sin(a)
+     const point=(u,size,depth,tone)=>boss(x+r*u*c,y+r*u*s,r*size,r*depth,tone)
+     point(.919,.034,.092,3)
+     if(j%4)continue
+     const major=j%8===0
+     piece(new THREE.BoxGeometry(.81*r,r*(major?.091:.03),.12*r).rotateZ(a),x+r*.5*c,y+r*.5*s,z+.033*r,major?2:1)
+     if(major){
+       for(const u of [.26,.38,.68,.79])point(u,.066,.09,1)
+       point(.535,.126,.098,0);point(.535,.104,.135,3);point(.535,.06,.17,1)
+     }
+   }
+   ring(.21,.041,.13,2);boss(x,y,r*.197,r*.134,1);boss(x,y,r*.122,r*.21,3);boss(x,y,r*.064,r*.25,0)
+ }
+ function commit(strength=1){
+   const sandstone=new THREE.Color(0xb7793f),gold=new THREE.Color(0xd4a24c)
+   const palette=[sandstone.clone().multiplyScalar(.37),sandstone.clone().multiplyScalar(1.78),sandstone.clone().multiplyScalar(3.12),gold.multiplyScalar(2.6),new THREE.Color(.066,.032,.019)]
+   for(const [tone,parts] of bins){
+     const geo=mergeGeos(parts),p=geo.attributes.position,n=geo.attributes.normal
+     const colors=new Float32Array(p.count*3)
+     for(let i=0;i<p.count;i++){
+       const x=p.getX(i),y=p.getY(i),z=p.getZ(i)
+       const facing=.29+.42*n.getZ(i)+.32*n.getY(i)+.35*n.getX(i)
+       const wash=.83+.135*Math.cos(2.55*x)+.17*Math.sin(y*2.1+z*.76)
+       const l=Math.max(.09,facing)*wash*strength
+       const col=palette[tone]
+       colors.set([col.r*l,col.g*l,col.b*l],i*3)
+     }
+     geo.setAttribute('color',new THREE.BufferAttribute(colors,3))
+     parent.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true})))
+   }
+ }
+ return {slab,drum,pillar,wheel,commit}
+}
+function buildTemple(){
+ const g=new THREE.Group(),F=PODIUM
+ const {slab,drum,pillar,wheel,commit}=stonework(g)
+ // Recessed stone courses, projecting wall faces and pilasters on the chariot plinth.
+ slab(0,1.66,0,28,6.2,15.5,0)
+ for(let j=0;j<7;j++){
+   const y=-1.34+j*.93
+   slab(0,y,0,29,.19,16.2,1)
+   for(let i=-14;i<=14;i++)slab(i,y+.42,7.94,.92,.61,.32,(i+j)%3?0:1)
+ }
+ for(const side of [-1,1]){
+   for(let i=0;i<5;i++)pillar(side*(4.67+i*2.34),-.95,8.22,5.87,.28)
+   wheel(side*8.48,1.88,9.67,3.21)
+   for(let j=0;j<2;j++)wheel(side*12.9,1.5+j*2.04,8.82,.93)
+ }
+ for(let i=0;i<10;i++)slab(0,.092+i*.184,10.75-i*.265,8.6,.185,.31,i%2?1:2)
+ // Stepped and recessed entrance facing the stairs.
+ for(let j=0;j<4;j++){
+   const w=7.5-j*1.02
+   slab(0,5.29-j*.19,8.19+j*.23,w,.23,.69,j%2?0:2)
+   for(const side of [-1,1])slab(side*(w/2-.23),3.49,8.19+j*.23,.45,3.46,.63,j%2?1:2)
+ }
+ const light=new THREE.MeshBasicMaterial({color:hdr(2.9,.94,.18)})
+ const door=new THREE.Mesh(new THREE.BoxGeometry(4,2.94,.17),light)
+ door.position.set(0,3.25,8.4);g.add(door)
+ for(const side of [-1,1])pillar(side*2.38,1.8,9.79,3.56,.28)
+ for(let j=-3;j<=3;j++)slab(j*.49,3.17,8.54,.087,2.75,.13,0)
+ // Three receding groups of pidha roof slabs, separated by deep sculpted bands.
+ for(const [y,w,count,rise,step] of [[5.3,29,6,.555,1.45],[9.44,19.9,5,.52,1.35],[12.79,12.7,4,.48,1.37]]){
+   for(let i=0;i<count;i++){
+     const width=w-i*step,h=y+i*rise,d=width*.625
+     slab(0,h,0,width,rise*.34,d,2)
+     slab(0,h+.14,0,width-.5,.11,d-.32,1)
+     slab(0,h+rise*.59,0,width-1.77,rise*.68,d-1.35,0)
+     slab(0,h,.13,width*.305,rise*.4,d+1.1,1)
+     for(const side of [-1,1])slab(side*width*.33,h,.05,width*.125,rise*.37,d+.63,1)
+     for(let j=-6;j<=6;j++)slab(j*width*.069,h+.29,d*.5-.59,.19,.32,.21,1)
+   }
+   const top=y+count*rise,width=w-count*step
+   slab(0,top+.21,0,width,1.04,width*.61,0)
+   for(let j=-8;j<=8;j++)pillar(j*width*.058,top-.13,width*.31,.92,.12)
+ }
+ // Fluted amalaka and kalasha.
+ drum(0,15.38,0,3.74,2.68,.68,1,24)
+ drum(0,15.97,0,2.44,2.27,.59,0,32)
+ for(let j=0;j<32;j++)drum(2.21*Math.cos(j*TAU/32),16.08,2.21*Math.sin(j*TAU/32),.32,.23,.71,2,8)
+ drum(0,16.52,0,2.57,1.61,.31,2,32)
+ drum(0,16.99,0,.64,.81,.67,1,16)
+ drum(0,17.63,0,.81,.062,.99,3,16)
+ commit();g.position.set(0,F,TEMPLE_Z);WORLD.templeTop=F+18.2
+ scene.add(g);WORLD.temple=g
+   /* the glow the hall pushes out over its own steps */
   const spill = new THREE.Mesh(new THREE.PlaneGeometry(30, 16),
     new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(255,150,66,.80)', 'rgba(240,96,26,.24)')),
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .30 }));
@@ -2702,11 +2555,16 @@ function buildTemple() {
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .17 }));
   mist.position.set(0, F - 1.4, TEMPLE_Z + 10); mist.renderOrder = 2; scene.add(mist);
 }
+function buildEntrance(){
+ const g=new THREE.Group(),{pillar,drum,commit}=stonework(g)
+ for(const side of [-1,1])for(const [x,z,h] of [[6.86,-8.6,4.8],[8.6,-17.7,6.7]]){
+   pillar(side*x,0,z,h,.44)
+   drum(side*x,h+.13,z,.84,.56,.27,2,12)
+   drum(side*x,h+.49,z,.5,.1,.49,1,12)
+ }
+ commit(.47);scene.add(g)
+}
 
-/* --------------------------------------------------- the vermilion moon
-   Hung well behind the hall so the roof crosses its lower left — near
-   enough to the ridge to sit in the mist, far enough that it never moves
-   against the buildings when the rig drifts.                             */
 const MOON = { x: 17.9, y: 31.9, z: -72, r: 8.6 };
 function buildMoon() {
   const disc = new THREE.Mesh(new THREE.PlaneGeometry(MOON.r * 2, MOON.r * 2),
@@ -2715,14 +2573,14 @@ function buildMoon() {
        is decoded out of sRGB before this multiplies it, so the tint has to be
        written in linear, where the same look is ≈ .21. Reading the ratio
        straight off the reference is what left the moon a pale pink. */
-    new THREE.MeshBasicMaterial({ map: tx(texMoon()), color: hdr(3.6, .64, .61),
+    new THREE.MeshBasicMaterial({ map: tx(texMoon()), color: hdr(6.6, 1.55, .93),
       transparent: true, depthWrite: false, fog: false, toneMapped: false }));
   disc.position.set(MOON.x, MOON.y, MOON.z); disc.renderOrder = 1;
   scene.add(disc); WORLD.moon = disc;
 
   /* the air around it — a wide, weak corona that the bloom picks up */
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(MOON.r * 6.4, MOON.r * 6.4),
-    new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(255,124,112,.90)', 'rgba(206,52,48,.26)')),
+    new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(255,164,65,.90)', 'rgba(232,112,42,.26)')),
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .44 }));
   halo.position.set(MOON.x, MOON.y, MOON.z - .3); halo.renderOrder = 0;
   scene.add(halo); WORLD.moonHalo = halo;
@@ -2736,109 +2594,20 @@ function placeMoon() {
   WORLD.moonHalo.position.x = x;
 }
 
-function buildTorii() {
-  /* the weathering costs the gate a lot of its chroma, so the tint puts it
-     back: red lifted well past green and blue rather than a flat brightening,
-     or the vermilion comes out of the grade as brick */
-  const lac = surface(lib('lacquer', () => texLacquer()), [2, 2],
-    { color: hdr(1.72, 1.02, .94), roughness: .92, metalness: .05, normal: .75 });
-  const gold = new THREE.MeshStandardMaterial({ color: 0x7a5d2a, roughness: .50, metalness: .60 });
-  const g = new THREE.Group();
-  const BASE = .78, H = 8.2, SPAN = 3.55;
-
-  [-1, 1].forEach(s => {
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(.30, .38, H, 26), lac);
-    col.position.set(s * SPAN, BASE + H / 2, 0); col.castShadow = true; g.add(col);
-    const foot = new THREE.Mesh(new THREE.CylinderGeometry(.46, .50, .52, 26), gold);
-    foot.position.set(s * SPAN, BASE + .26, 0); foot.castShadow = true; g.add(foot);
-    const collar = new THREE.Mesh(new THREE.CylinderGeometry(.345, .345, .26, 26), gold);
-    collar.position.set(s * SPAN, BASE + H - 1.42, 0); g.add(collar);
-    /* the ornate bracket where the beams cross the column */
-    const br = new THREE.Mesh(new THREE.BoxGeometry(.86, .30, .86), gold);
-    br.position.set(s * SPAN, BASE + H - .72, 0); g.add(br);
-    const br2 = new THREE.Mesh(new THREE.BoxGeometry(.60, .52, .60), gold);
-    br2.position.set(s * SPAN, BASE + H - .34, 0); g.add(br2);
-    [-1, 1].forEach(d => {
-      const wing = new THREE.Mesh(new THREE.BoxGeometry(.24, .70, .18), gold);
-      wing.position.set(s * SPAN + d * .40, BASE + H - .62, .30); g.add(wing);
-      const wing2 = wing.clone(); wing2.position.z = -.30; g.add(wing2);
-    });
-  });
-
-  /* nuki — the straight beam that pierces the columns */
-  const nuki = new THREE.Mesh(new THREE.BoxGeometry(9.4, .52, .46), lac);
-  nuki.position.set(0, BASE + H - 2.15, 0); nuki.castShadow = true; g.add(nuki);
-
-  /* gakuzuka — the little strut at the centre */
-  const gak = new THREE.Mesh(new THREE.BoxGeometry(.46, 1.22, .40), lac);
-  gak.position.set(0, BASE + H + .10, 0); g.add(gak);
-  const gakG = new THREE.Mesh(new THREE.BoxGeometry(.60, .18, .50), gold);
-  gakG.position.set(0, BASE + H + .68, 0); g.add(gakG);
-
-  /* shimaki + kasagi — the two crowning beams, swept upward at the ends */
-  function beamPath(half, rise, power) {
-    const p = [];
-    for (let i = 0; i <= 26; i++) {
-      const u = i / 26 * 2 - 1;
-      p.push(new THREE.Vector3(u * half, Math.pow(Math.abs(u), power) * rise, 0));
-    }
-    return p;
-  }
-  const shimaki = new THREE.Mesh(sweepPoly(beamPath(5.05, .40, 2.6),
-    [[-.30, -.19], [.30, -.19], [.32, .06], [.28, .21], [-.28, .21], [-.32, .06]]), lac);
-  shimaki.position.set(0, BASE + H - .52, 0); shimaki.castShadow = true; g.add(shimaki);
-
-  const kasagi = new THREE.Mesh(sweepPoly(beamPath(5.85, .62, 2.4),
-    [[-.42, -.24], [.42, -.24], [.46, .04], [.30, .28], [-.30, .28], [-.46, .04]]), lac);
-  kasagi.position.set(0, BASE + H + .96, 0); kasagi.castShadow = true; g.add(kasagi);
-  /* a black lacquer cap along the top of the kasagi */
-  const cap = new THREE.Mesh(sweepPoly(beamPath(5.95, .62, 2.4),
-    [[-.48, .22], [.48, .22], [.48, .34], [-.48, .34]]),
-    new THREE.MeshStandardMaterial({ color: 0x120c0c, roughness: .42, metalness: .14 }));
-  cap.position.set(0, BASE + H + .96, 0); g.add(cap);
-
-  /* the gate stands at the foot of the flight, not over the court — small
-     enough that the hall keeps the top of the frame to itself */
-  /* The lowest thing on the gate is the foot of each column, and it starts
-     at BASE — so anchoring the group at y=0 left the whole torii hanging
-     BASE*scale above the court. Drop it by exactly that and the feet land. */
-  const GS = .72;
-  g.position.set(0, -BASE * GS, -8.6); g.scale.setScalar(GS);
-  scene.add(g); WORLD.torii = g;
-}
-
 function buildLantern(x, z, s, y) {
-  const stone = lib('lanternStone', () => surface(lib('granite', () => texStone(17)), [1.5, 1.5],
-    { color: 0x9aa5a5, metalness: 0, normal: 1.45 }));
-  const dark  = lib('lanternDark', () => surface(postWood(), [.9, .9],
-    { color: 0xd8c2b6, metalness: .1, normal: .7 }));
-  const g = new THREE.Group();
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(.44, .52, .26, 20), stone);
-  base.position.y = .13; base.castShadow = true; g.add(base);
-  const post = new THREE.Mesh(new THREE.CylinderGeometry(.15, .18, 1.02, 16), stone);
-  post.position.y = .77; post.castShadow = true; g.add(post);
-  const shelf = new THREE.Mesh(new THREE.CylinderGeometry(.42, .34, .13, 20), stone);
-  shelf.position.y = 1.34; shelf.castShadow = true; g.add(shelf);
 
-  const box = new THREE.Mesh(new THREE.BoxGeometry(.50, .50, .50), dark);
-  box.position.y = 1.66; box.castShadow = true; g.add(box);
-  const paneMat = new THREE.MeshBasicMaterial({ color: hdr(2.3, .30, .085), fog: false, toneMapped: false });
-  [[0, 0, .256, 0], [0, 0, -.256, Math.PI], [.256, 0, 0, Math.PI / 2], [-.256, 0, 0, -Math.PI / 2]].forEach(p => {
-    const pane = new THREE.Mesh(new THREE.PlaneGeometry(.34, .34), paneMat);
-    pane.position.set(p[0], 1.66, p[2]); pane.rotation.y = p[3]; g.add(pane);
-  });
-  WORLD.lanternPane = WORLD.lanternPane || paneMat;
-
-  const roof = new THREE.Mesh(new THREE.CylinderGeometry(.10, .62, .34, 4, 1), stone);
-  roof.position.y = 2.06; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof);
-  const brim = new THREE.Mesh(new THREE.CylinderGeometry(.66, .70, .07, 4, 1), stone);
-  brim.position.y = 1.93; brim.rotation.y = Math.PI / 4; g.add(brim);
-  const knob = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 10), stone);
-  knob.position.y = 2.28; g.add(knob);
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(.055, .16, 10), stone);
-  tip.position.y = 2.4; g.add(tip);
-
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4),
+  const g=new THREE.Group()
+  const brass=lib('deepa',()=>new THREE.MeshStandardMaterial({color:0xd4a24c,metalness:.55,roughness:.34,emissive:0x74390b}))
+  for(const [y,r,R,h] of [[.09,.5,.36,.18],[.22,.39,.19,.13],[.76,.104,.073,1],[.45,.18,.14,.12],[1.18,.16,.23,.16],[1.39,.16,.48,.27],[1.56,.53,.52,.075]]){
+    const piece=new THREE.Mesh(new THREE.CylinderGeometry(R,r,h,20),brass);piece.position.y=y;g.add(piece)
+  }
+  const paneMat=new THREE.MeshBasicMaterial({color:hdr(6,2.4,.35)})
+  for(let i=0;i<5;i++){
+    const flame=new THREE.Mesh(new THREE.SphereGeometry(.073,10,7),paneMat)
+    flame.position.set(.39*Math.sin(i*TAU/5),1.72,.39*Math.cos(i*TAU/5));flame.scale.y=2.3;g.add(flame)
+  }
+  WORLD.lanternPane=WORLD.lanternPane||paneMat
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4),
     new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(255,120,60,.9)', 'rgba(255,60,24,.28)')),
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .5 }));
   glow.position.y = 1.66; glow.renderOrder = 2; g.add(glow);
@@ -2851,85 +2620,6 @@ function buildLantern(x, z, s, y) {
 
   g.position.set(x, y || 0, z); g.scale.setScalar(s || 1);
   scene.add(g);
-  return g;
-}
-
-function buildMaple(seed, x, z, scale) {
-  const rnd = mulberry32(seed);
-  const parts = [], tips = [];
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0);
-  const dir = new THREE.Vector3(), pos = new THREE.Vector3();
-
-  function seg(from, to, r0, r1) {
-    dir.subVectors(to, from);
-    const len = dir.length(); dir.normalize();
-    const geo = new THREE.CylinderGeometry(r1, r0, len, 6, 1, true);
-    Q.setFromUnitVectors(UP, dir);
-    pos.addVectors(from, to).multiplyScalar(.5);
-    M.compose(pos, Q, new THREE.Vector3(1, 1, 1));
-    geo.applyMatrix4(M);
-    parts.push(geo);
-  }
-  function branch(from, dirV, len, rad, depth) {
-    const to = from.clone().addScaledVector(dirV, len);
-    to.y += len * .10;
-    seg(from, to, rad, rad * .68);
-    if (depth >= 4 || len < .34) { tips.push(to.clone()); return; }
-    const n = depth < 2 ? 3 : 2;
-    for (let i = 0; i < n; i++) {
-      const d = dirV.clone();
-      d.x += (rnd() - .5) * 1.25; d.z += (rnd() - .5) * 1.25; d.y += .30 + rnd() * .5;
-      d.normalize();
-      branch(to, d, len * (.62 + rnd() * .16), rad * .66, depth + 1);
-    }
-  }
-  const root = new THREE.Vector3(0, 0, 0);
-  seg(root, new THREE.Vector3(0, 1.5, 0), .22, .16);
-  for (let i = 0; i < 4; i++) {
-    const a = i / 4 * TAU + rnd();
-    branch(new THREE.Vector3(0, 1.5, 0), new THREE.Vector3(Math.cos(a) * .8, .8, Math.sin(a) * .8).normalize(), 1.45, .155, 0);
-  }
-  const trunk = new THREE.Mesh(mergeGeos(parts),
-    new THREE.MeshStandardMaterial({ color: 0x171413, roughness: .94, metalness: .0, side: THREE.DoubleSide }));
-  trunk.castShadow = true;
-
-  const leafGeo = new THREE.PlaneGeometry(.36, .36);
-  const leafMat = new THREE.MeshStandardMaterial({
-    map: tx(texLeaf()), color: 0x2b0406, alphaTest: .42, side: THREE.DoubleSide,
-    roughness: .86, metalness: 0, emissive: 0x080000, emissiveIntensity: .12
-  });
-  const per = LOW ? 5 : 9;
-  const inst = new THREE.InstancedMesh(leafGeo, leafMat, tips.length * per);
-  const m4 = new THREE.Matrix4(), e = new THREE.Euler(), q2 = new THREE.Quaternion(), sc = new THREE.Vector3();
-  let k = 0;
-  tips.forEach(t => {
-    for (let i = 0; i < per; i++) {
-      const p = new THREE.Vector3(t.x + (rnd() - .5) * .95, t.y + (rnd() - .5) * .8, t.z + (rnd() - .5) * .95);
-      e.set(rnd() * TAU, rnd() * TAU, rnd() * TAU);
-      q2.setFromEuler(e);
-      const s = .7 + rnd() * .75; sc.set(s, s, s);
-      m4.compose(p, q2, sc);
-      inst.setMatrixAt(k++, m4);
-    }
-  });
-  inst.instanceMatrix.needsUpdate = true;
-  inst.castShadow = false; inst.frustumCulled = false;
-
-  const g = new THREE.Group();
-  g.add(trunk); g.add(inst);
-  g.position.set(x, 0, z); g.scale.setScalar(scale || 1);
-  g.rotation.y = rnd() * TAU;
-  scene.add(g);
-  /* leaves breathe in the wind */
-  leafMat.onBeforeCompile = sh => {
-    sh.uniforms.uT = WORLD.uT;
-    sh.vertexShader = 'uniform float uT;\n' + sh.vertexShader.replace('#include <begin_vertex>',
-      '#include <begin_vertex>\n' +
-      'vec3 wp = (instanceMatrix * vec4(0.0,0.0,0.0,1.0)).xyz;\n' +
-      'float ph = wp.x*1.7 + wp.z*1.3 + wp.y*.7;\n' +
-      'transformed.x += sin(uT*1.35 + ph)*0.055;\n' +
-      'transformed.z += cos(uT*1.05 + ph*1.3)*0.045;\n');
-  };
   return g;
 }
 
@@ -3190,10 +2880,10 @@ function buildLeafFall() {
   const N = LOW ? 110 : 260;
   const mat = new THREE.MeshStandardMaterial({
     map: tx(texLeaf()), alphaTest: .42, side: THREE.DoubleSide,
-    color: 0x40080a, roughness: .84, metalness: 0,
+    color: 0xE8702A, roughness: .84, metalness: 0,
     /* green and blue driven to nothing: the composite tone-maps at the end,
        and an emissive red with any green in it comes back out of that pink */
-    emissive: 0x780200, emissiveIntensity: .72
+    emissive: 0xff8911, emissiveIntensity: 1.0
   });
   const inst = new THREE.InstancedMesh(new THREE.PlaneGeometry(.40, .40), mat, N);
   inst.frustumCulled = false; inst.renderOrder = 5;
@@ -3892,7 +3582,7 @@ function buildLights() {
 
   /* moonlight: no shadow, no fill, purely a rim down the right-hand slope of
      every roof — without it the hall is a flat black cut-out against the sky */
-  const moonKey = new THREE.DirectionalLight(0xff6a42, .52);
+  const moonKey = new THREE.DirectionalLight(0xffaf55, .52);
   moonKey.position.set(26, 30, -60);
   moonKey.target.position.set(0, 8, -40); scene.add(moonKey.target);
   scene.add(moonKey);
@@ -3909,7 +3599,7 @@ function buildLights() {
 
   /* the moon throws almost nothing, but a trace of red high on the right
      keeps it attached to the scene instead of floating on top of it */
-  const moonL = new THREE.PointLight(0xff3a1c, 3.0, 46, 2);
+  const moonL = new THREE.PointLight(0xff902a, 3.0, 46, 2);
   moonL.position.set(11.0, 17.0, -24.0); scene.add(moonL); WORLD.moonLight = moonL;
 
   const fill = new THREE.PointLight(0x86c6d2, 0.95, 30, 2);
@@ -4329,7 +4019,7 @@ function wireHeroExit() {
 function wireNav() {
   let last = 0;
   const rail = $('#rail');
-  const names = ['The Hidden Gate', 'The Sanmon', 'Still Gardens', 'Sacred Craft', 'Afterlight', 'Colophon'];
+  const names = ['The Hidden Gate', 'The Sun Temple', 'Still Gardens', 'Sacred Craft', 'Afterlight', 'Colophon'];
   SECS.forEach((s, i) => {
     const b = document.createElement('button');
     b.innerHTML = '<i></i>'; b.title = names[i] || '';
@@ -4705,8 +4395,8 @@ const JOBS = [
   ['Pouring the ground', () => { initGL(); WORLD.uT = { value: 0 }; buildRig(); buildLights(); }],
   ['Cutting the approach', () => buildShell()],
   ['Raising the hall', () => buildTemple()],
-  ['Hanging the moon', () => buildMoon()],
-  ['Setting the gate', () => buildTorii()],
+  ['Lighting the dawn', () => buildMoon()],
+  ['Carving the pillars', () => buildEntrance()],
   ['Placing the stones', () => {
     buildRocks();
     buildLantern(7.4, -7.0, 1.15); buildLantern(-7.6, -5.2, 1.0);
@@ -4724,9 +4414,9 @@ const JOBS = [
       buildLantern(-cheekX(z), z, sc, cheekTop(z));
     });
   }],
-  ['Growing the maples', () => {
+  ['Growing the palms', () => {
     buildMaple(71, 12.6, -13.0, 1.05); buildMaple(72, -11.8, -9.4, .95);
-    buildMaple(73, 9.2, -19.0, .82);   buildMaple(74, -14.5, -17.5, 1.0);
+    buildMaple(73, 14.4, -19.0, .82);   buildMaple(74, -14.5, -17.5, 1.0);
     buildMaple(75, 16.5, -6.0, .88);
   }],
   ['Painting the near grass', () => buildForeground()],
