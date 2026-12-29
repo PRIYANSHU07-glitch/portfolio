@@ -1,0 +1,13 @@
+Konark Sun Temple – Jagamohana, east view, Odisha
+Photograph by Reema Jalihal, 16 December 2023, via Wikimedia Commons.
+https://commons.wikimedia.org/wiki/File:Konark_Sun_Temple_%E2%80%93_Jagamohana,_east_view,_Odisha.jpg
+
+The photograph, the derived jagamohana.webp texture and its adapted temple
+depiction are licensed under Creative Commons Attribution-ShareAlike 4.0
+International (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Adapted for Priyanshu Dubey's portfolio. The source was cropped to the hall
+and compressed to WebP. The scene isolates the outline, adjusts perspective,
+maps the stonework onto a relief mesh, grades it for dusk and adds doorway
+lighting. The photographer does not endorse this adaptation.
