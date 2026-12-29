@@ -893,7 +893,16 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
  .nav-link .alt,.les h3 em,.card-lab .jp,.sec-head .jp{font-family:Tiro,serif;letter-spacing:normal}
  .peek-fr{background:transparent}
  .no-webgl .peek{display:none}
+ .foot{overflow-y:clip}
+ :root{--muted:#a6afa9}
+ .sec-head,.gate-stats,.cur-head,.fin,.hero-sub,.chip,.foot-base{text-shadow:0 1px 4px #070610,0 0 12px #070610}
+ .gate-stats{background:linear-gradient(90deg,#09091566,transparent 95%)}
+ .chip p,.les p,.gate-stats div span,.sec-head .k,.foot-base,.foot h4{color:#adb4b1}
+ .hero-sub,.cur-head p,.gate-copy .body,.fin p{color:#d0d2d0}
+ #fg-sky{z-index:0!important;opacity:.24}
  .fg-grass,.fg-hill{filter:sepia(.24)}
+ .fg-el > img{opacity:.28}
+ .fg-wall,.fg-ruins{visibility:hidden}
  </style>
 </head>
 <body data-layout-hero="b" data-layout-story="b" data-layout-gallery="b"
@@ -1752,7 +1761,13 @@ function texMoon(){
  const c=cvs(512,512),x=c.getContext('2d')
  const g=x.createLinearGradient(0,0,0,512)
  g.addColorStop(0,'#E8702A');g.addColorStop(.48,'#ed7522');g.addColorStop(1,'#ffde75')
- x.fillStyle=g;x.beginPath();x.arc(256,256,254,0,TAU);x.fill()
+ x.fillStyle=g;x.fillRect(0,0,512,512)
+ x.globalAlpha=.38;x.globalCompositeOperation='multiply'
+ x.drawImage(fbmCanvas(512,512,230,6,5,1.1),0,0)
+ x.globalAlpha=1;x.globalCompositeOperation='destination-in'
+ const edge=x.createRadialGradient(256,256,0,256,256,256)
+ edge.addColorStop(0,'#fff');edge.addColorStop(.92,'#fff');edge.addColorStop(.963,'#ffffffbc');edge.addColorStop(1,'#ffffff00')
+ x.fillStyle=edge;x.fillRect(0,0,512,512)
  return c
 }
 // Split pinnate leaves, drawn once per atlas. The same sway and wind phases
@@ -1787,9 +1802,9 @@ function buildMaple(seed,x,z,scale){
    trunk.push(new THREE.CylinderGeometry(.19-.085*u,.24-.11*u,h/23,9)
      .rotateZ(-Math.atan(2*bend*u/h)).translate(bend*u*u,h*u,0))
  }
- g.add(new THREE.Mesh(mergeGeos(trunk),new THREE.MeshBasicMaterial({color:0x523521})))
+ g.add(new THREE.Mesh(mergeGeos(trunk),new THREE.MeshBasicMaterial({color:0x150f1a})))
  const map=lib('frond',()=>{const c=cvs(512,256);frond(c.getContext('2d'),6,94,0,431,145);return tx(c)})
- const mat=new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide,alphaTest:.35,color:0xb5b995})
+ const mat=new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide,alphaTest:.35,color:0x33313c})
  const geo=new THREE.PlaneGeometry(5.2,2.6).translate(2.54,-.34,0)
  const crown=new THREE.InstancedMesh(geo,mat,17)
  const tmp=new THREE.Object3D()
@@ -1811,15 +1826,15 @@ function texSky() {
   const W = 512, H = 512, c = cvs(W, H), x = c.getContext('2d');
   const g = x.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, '#090b21');    g.addColorStop(.34, '#0D1026');
-  g.addColorStop(.66, '#28274d'); g.addColorStop(.88, '#96503d');
+  g.addColorStop(.54, '#171831');g.addColorStop(.65,'#281c36');g.addColorStop(.735,'#763124');g.addColorStop(.83,'#4f2b34');
   g.addColorStop(1, 'rgb(14,22,28)');
   x.fillStyle = g; x.fillRect(0, 0, W, H);
   /* cloud, and a low warm bloom off the valley behind the ridge */
-  x.globalAlpha = .34; x.globalCompositeOperation = 'overlay';
-  x.drawImage(fbmCanvas(W, H, 313, 5, 3, .9), 0, 0);
+  x.globalAlpha = .56; x.globalCompositeOperation = 'overlay';
+  x.drawImage(fbmCanvas(W, H, 313, 6, 5, .92), 0, H*.37,W,H*.54);
   x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
-  const wg = x.createRadialGradient(W * .68, H * .95, 4, W * .68, H * .95, W * .44);
-  wg.addColorStop(0, 'rgba(150,66,26,.30)'); wg.addColorStop(.5, 'rgba(96,44,22,.12)');
+  const wg = x.createRadialGradient(W * .55, H * .615, 4, W * .55, H * .615, W * .27);
+  wg.addColorStop(0, 'rgba(238,93,26,.33)'); wg.addColorStop(.5, 'rgba(145,50,19,.14)');
   wg.addColorStop(1, 'rgba(0,0,0,0)');
   x.fillStyle = wg; x.fillRect(0, 0, W, H);
   /* a scatter of stars, faint enough to survive the bloom */
@@ -2122,12 +2137,12 @@ let renderer, scene, camera, maxAniso = 1;
 const HI = qs('q', COARSE ? 'low' : 'high');
 const LOW = HI === 'low';
 const WANT_POST    = qs('post', '1') !== '0';
-const WANT_SHADOW  = qs('shadow', LOW ? '0' : '1') !== '0';
-const DPR_CAP      = qn('dpr', LOW ? 1.4 : 1.8);
+const WANT_SHADOW  = qs('shadow', '0') !== '0';
+const DPR_CAP = Math.min(1.5,qn('dpr', LOW ? 1.2 : 1.5));
 /* the renderer trades resolution for frame rate on its own — the scene is
    fill-bound (five big alpha-blended veils plus a bloom chain), so pixels
    are the only knob worth turning on unknown hardware */
-const PERF = { scale: 1, acc: 0, n: 0, locked: qs('adapt', '1') === '0' };
+const PERF = { scale: LOW ? .9 : 1, acc: 0, n: 0, locked: qs('adapt', '1') === '0' };
 
 function initGL() {
   if (qs('nogl', '0') !== '0' || !window.THREE) throw new Error('webgl disabled');
@@ -2151,7 +2166,7 @@ function initGL() {
      moved the hall by 0.18 of a luminance unit, the fog colour moves it
      properly. And it reaches by distance, so the foreground does not
      follow it down. */
-  scene.fog = new THREE.FogExp2(0x0D1026, 0.0168);
+  scene.fog = new THREE.FogExp2(0x14121e, 0.0135);
   scene.background = new THREE.Color(0x060a0d);
   camera = new THREE.PerspectiveCamera(36, vpW() / vpH(), .35, 220);
   scene.add(camera);
@@ -2369,15 +2384,15 @@ function buildShell() {
       /* fog off: at a hundred metres it would lift a black silhouette to 80%
          of the fog colour, and the treeline came back as a *pale* band */
       new THREE.MeshBasicMaterial({ map: i ? tx(texRidge()) : ridgeMap, transparent: true,
-        color: i ? 0x0a1015 : 0x06090d, depthWrite: false, fog: false }));
+        color: i ? 0x191626 : 0x352032, depthWrite: false, fog: false }));
     m.position.set(r[4], r[1], r[0]); m.renderOrder = 1; scene.add(m);
   });
 
   /* floor + podium */
   const fT = texFloor();
   const floorMat = new THREE.MeshStandardMaterial({
-    map: tx(fT.map, { wrap: THREE.RepeatWrapping, repeat: [7, 7], aniso: 16 }),
-    normalMap: tx(fT.normal, { wrap: THREE.RepeatWrapping, repeat: [7, 7], srgb: false, aniso: 16 }),
+    map: tx(fT.map, { wrap: THREE.RepeatWrapping, repeat: [7, 7], aniso: 4 }),
+    normalMap: tx(fT.normal, { wrap: THREE.RepeatWrapping, repeat: [7, 7], srgb: false, aniso: 4 }),
     roughnessMap: tx(fT.rough, { wrap: THREE.RepeatWrapping, repeat: [3.4, 3.4], srgb: false }),
     normalScale: new THREE.Vector2(.30, .30),
     /* The court used to carry a planar mirror and this was tuned to feed it —
@@ -2397,8 +2412,8 @@ function buildShell() {
      the reflection buffer sample itself. It is also deliberately matte — with
      the floor's metalness the forty risers strobed as the camera drifted. */
   const platMat = new THREE.MeshStandardMaterial({
-    map: tx(fT.map, { wrap: THREE.RepeatWrapping, repeat: [3, 1.2], aniso: 16 }),
-    normalMap: tx(fT.normal, { wrap: THREE.RepeatWrapping, repeat: [3, 1.2], srgb: false, aniso: 16 }),
+    map: tx(fT.map, { wrap: THREE.RepeatWrapping, repeat: [3, 1.2], aniso: 4 }),
+    normalMap: tx(fT.normal, { wrap: THREE.RepeatWrapping, repeat: [3, 1.2], srgb: false, aniso: 4 }),
     normalScale: new THREE.Vector2(.18, .18), roughness: .93, metalness: .02, color: 0x58636a
   });
   /* the podium the hall stands on */
@@ -2430,142 +2445,137 @@ function buildShell() {
    timber, two flaring tiled roofs, a bracket band under each eave, and a
    ground floor lit from inside so the lattice reads as the only warm thing
    for two hundred metres.                                                 */
-// Konark jagamohana. Geometry is merged by stone finish, not by individual carving.
-function stonework(parent){
- const bins=new Map()
- function piece(geo,x,y,z,tone){
-   if(!bins.has(tone))bins.set(tone,[])
-   bins.get(tone).push(geo.translate(x,y,z))
- }
- function slab(x,y,z,w,h,d,tone=1){piece(new THREE.BoxGeometry(w,h,d),x,y,z,tone)}
- function drum(x,y,z,low,high,h,tone=1,n=12){piece(new THREE.CylinderGeometry(high,low,h,n).rotateY(Math.PI/n),x,y,z,tone)}
- function pillar(x,y,z,h,r){
-   drum(x,y+h*.5,z,r,r*.86,h*.92,1,8)
-   for(const [p,size,thick,m] of [[.05,1.45,.1,0],[.135,1.31,.07,2],[.22,1.06,.07,0],[.3,1.16,.04,2],[.69,1,.04,2],[.78,1.1,.06,0],[.84,1.28,.05,2],[.91,1.48,.09,1],[.97,1.82,.06,2]]){
-     if(p===.05||p===.97)slab(x,y+h*p,z,r*size*2,h*thick,r*size*2,m)
-     else drum(x,y+h*p,z,r*size,r*size,h*thick,m,8)
-   }
- }
- function wheel(x,y,z,r){
-   function ring(rad,width,depth,tone){
-     piece(new THREE.TorusGeometry(r*rad,r*width,8,64),x,y,z+r*depth,tone)
-   }
-   function boss(px,py,rad,depth,tone){
-     piece(new THREE.CylinderGeometry(rad*.89,rad,rad*.52,12).rotateX(Math.PI/2),px,py,z+depth,tone)
-   }
-   // Eight major spokes with carved medallions, alternating with eight slim spokes.
-   boss(x,y,r*.99,-.31*r,4)
-   ring(.98,.055,0,1);ring(.91,.069,.035,2);ring(.831,.022,.047,3)
-   for(let j=0;j<64;j++){
-     const a=j*TAU/64,c=Math.cos(a),s=Math.sin(a)
-     const point=(u,size,depth,tone)=>boss(x+r*u*c,y+r*u*s,r*size,r*depth,tone)
-     point(.919,.034,.092,3)
-     if(j%4)continue
-     const major=j%8===0
-     piece(new THREE.BoxGeometry(.81*r,r*(major?.091:.03),.12*r).rotateZ(a),x+r*.5*c,y+r*.5*s,z+.033*r,major?2:1)
-     if(major){
-       for(const u of [.26,.38,.68,.79])point(u,.066,.09,1)
-       point(.535,.126,.098,0);point(.535,.104,.135,3);point(.535,.06,.17,1)
-     }
-   }
-   ring(.21,.041,.13,2);boss(x,y,r*.197,r*.134,1);boss(x,y,r*.122,r*.21,3);boss(x,y,r*.064,r*.25,0)
- }
- function commit(strength=1){
-   const sandstone=new THREE.Color(0xb7793f),gold=new THREE.Color(0xd4a24c)
-   const palette=[sandstone.clone().multiplyScalar(.37),sandstone.clone().multiplyScalar(1.78),sandstone.clone().multiplyScalar(3.12),gold.multiplyScalar(2.6),new THREE.Color(.066,.032,.019)]
-   for(const [tone,parts] of bins){
-     const geo=mergeGeos(parts),p=geo.attributes.position,n=geo.attributes.normal
-     const colors=new Float32Array(p.count*3)
-     for(let i=0;i<p.count;i++){
-       const x=p.getX(i),y=p.getY(i),z=p.getZ(i)
-       const facing=.29+.42*n.getZ(i)+.32*n.getY(i)+.35*n.getX(i)
-       const wash=.83+.135*Math.cos(2.55*x)+.17*Math.sin(y*2.1+z*.76)
-       const l=Math.max(.09,facing)*wash*strength
-       const col=palette[tone]
-       colors.set([col.r*l,col.g*l,col.b*l],i*3)
-     }
-     geo.setAttribute('color',new THREE.BufferAttribute(colors,3))
-     parent.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true})))
-   }
- }
- return {slab,drum,pillar,wheel,commit}
-}
+// A pidha deul's rathas continue around the receding roof courses.
+// Each profile is swept around the entire stepped plan, including the returns.
 function buildTemple(){
  const g=new THREE.Group(),F=PODIUM
- const {slab,drum,pillar,wheel,commit}=stonework(g)
- // Recessed stone courses, projecting wall faces and pilasters on the chariot plinth.
- slab(0,1.66,0,28,6.2,15.5,0)
- for(let j=0;j<7;j++){
-   const y=-1.34+j*.93
-   slab(0,y,0,29,.19,16.2,1)
-   for(let i=-14;i<=14;i++)slab(i,y+.42,7.94,.92,.61,.32,(i+j)%3?0:1)
+ const pos=[],col=[],uv=[],idx=[]
+ const rnd=mulberry32(318)
+ function point(x,y,z,shade,rim=0){
+   const s=shade*(.8+.26*rnd()),w=Math.pow(Math.max(0,(x+14)/28),2)
+   const light=rim*(.14+w*2.3)*(1+2.7*Math.pow(Math.min(1,Math.max(0,x/(14.6-y*.73))),4))
+   pos.push(x,y,z)
+   col.push(.038*s+.52*light,.019*s+.177*light,.015*s+.038*light)
+   uv.push((x+.83*z)*.44,y*.53)
  }
- for(const side of [-1,1]){
-   for(let i=0;i<5;i++)pillar(side*(4.67+i*2.34),-.95,8.22,5.87,.28)
-   wheel(side*8.48,1.88,9.67,3.21)
-   for(let j=0;j<2;j++)wheel(side*12.9,1.5+j*2.04,8.82,.93)
+ function face(a,b,c,d){idx.push(a,b,d,b,c,d)}
+ const plan=[[0,1],[.18,1],[.18,.96],[.245,.96],[.245,.91],[.46,.91],[.46,.955],[.58,.955],[.58,.91],[.67,.91],[.67,.85],[.84,.85],[.84,.8],[.94,.8],[.94,.75],[1,.75],[1,.55],[.95,.55],[.95,.24],[1,.24],[1,0]]
+ const outline=[]
+ for(let i=0;i<4;i++)for(let j=0;j<plan.length-1;j++){
+   const [x,z]=plan[i%2?plan.length-1-j:j]
+   outline.push([i<2?x:-x,i===0||i===3?z:-z])
  }
- for(let i=0;i<10;i++)slab(0,.092+i*.184,10.75-i*.265,8.6,.185,.31,i%2?1:2)
- // Stepped and recessed entrance facing the stairs.
- for(let j=0;j<4;j++){
-   const w=7.5-j*1.02
-   slab(0,5.29-j*.19,8.19+j*.23,w,.23,.69,j%2?0:2)
-   for(const side of [-1,1])slab(side*(w/2-.23),3.49,8.19+j*.23,.45,3.46,.63,j%2?1:2)
- }
- const light=new THREE.MeshBasicMaterial({color:hdr(2.9,.94,.18)})
- const door=new THREE.Mesh(new THREE.BoxGeometry(4,2.94,.17),light)
- door.position.set(0,3.25,8.4);g.add(door)
- for(const side of [-1,1])pillar(side*2.38,1.8,9.79,3.56,.28)
- for(let j=-3;j<=3;j++)slab(j*.49,3.17,8.54,.087,2.75,.13,0)
- // Three receding groups of pidha roof slabs, separated by deep sculpted bands.
- for(const [y,w,count,rise,step] of [[5.3,29,6,.555,1.45],[9.44,19.9,5,.52,1.35],[12.79,12.7,4,.48,1.37]]){
-   for(let i=0;i<count;i++){
-     const width=w-i*step,h=y+i*rise,d=width*.625
-     slab(0,h,0,width,rise*.34,d,2)
-     slab(0,h+.14,0,width-.5,.11,d-.32,1)
-     slab(0,h+rise*.59,0,width-1.77,rise*.68,d-1.35,0)
-     slab(0,h,.13,width*.305,rise*.4,d+1.1,1)
-     for(const side of [-1,1])slab(side*width*.33,h,.05,width*.125,rise*.37,d+.63,1)
-     for(let j=-6;j<=6;j++)slab(j*width*.069,h+.29,d*.5-.59,.19,.32,.21,1)
+ function course(y,w,d,profile){
+   const n=outline.length,start=pos.length/3
+   for(const [dy,off,s,rim] of profile){
+     for(const [x,z] of outline)point(x*(w+off),y+dy,z*(d+off*.76),s*(.44+.53*Math.abs(z)),rim)
    }
-   const top=y+count*rise,width=w-count*step
-   slab(0,top+.21,0,width,1.04,width*.61,0)
-   for(let j=-8;j<=8;j++)pillar(j*width*.058,top-.13,width*.31,.92,.12)
+   for(let j=1;j<profile.length;j++)for(let i=0;i<n;i++){
+     const a=start+(j-1)*n+i,b=start+(j-1)*n+(i+1)%n
+     face(a,b,b+n,a+n)
+   }
  }
- // Fluted amalaka and kalasha.
- drum(0,15.38,0,3.74,2.68,.68,1,24)
- drum(0,15.97,0,2.44,2.27,.59,0,32)
- for(let j=0;j<32;j++)drum(2.21*Math.cos(j*TAU/32),16.08,2.21*Math.sin(j*TAU/32),.32,.23,.71,2,8)
- drum(0,16.52,0,2.57,1.61,.31,2,32)
- drum(0,16.99,0,.64,.81,.67,1,16)
- drum(0,17.63,0,.81,.062,.99,3,16)
- commit();g.position.set(0,F,TEMPLE_Z);WORLD.templeTop=F+18.2
- scene.add(g);WORLD.temple=g
+ // A continuous base with mouldings, recessed wall and cornice.
+ course(-1.5,12.35,8.3,[[0,.5,.27,0],[1.45,.5,.52,0],[1.55,.22,.18,0],[1.75,.47,.65,.09],[1.93,.12,.25,0],[2,.1,.5,0],[2.1,.2,1,.1],[2.25,0,.37,0],[5.63,0,.65,0],[5.73,.12,.9,.05],[5.82,.14,.3,0],[6,.38,.75,.06],[6.18,.16,.21,0],[6.35,.5,.51,.04],[6.51,.8,.28,0]])
+ for(const [base,width,depth,count,step,height] of [[5,13.65,9.14,6,.91,.62],[9.62,8.44,5.75,5,.77,.57],[13.24,4.94,3.46,4,.63,.5]]){
+   for(let j=0;j<count;j++){
+     const h=height
+     course(base+j*h,width-step*j,depth-step*j*.67,[
+       [0,-.45,.16,0],[.05,-.14,.2,0],[.13,0,.56,.08],[.20,-.023,.91,.235],
+       [h*.67,-step*.53,.48,.06],[h*.76,-step*.69,.39,.02],[h*.81,-step*.76,.18,0],[h,-step-.45,.21,0]])
+   }
+   const top=base+height*count,w=width-count*step,d=depth-count*step*.67
+   course(top,w,d,[[0,-.46,.22,0],[.08,-.21,.65,.09],[.16,-.24,.39,0],[.22,-.45,.16,0],[.83,-.45,.34,0],[.9,-.15,.22,0]])
+ }
+ // Volumetric segmented amalaka and kalasha, fluted around a smooth profile.
+ const crown=pos.length/3
+ const profile=[[15.72,2.86],[15.94,2.5],[16,2.07],[16.23,1.82],[16.33,2.09],[16.49,2.45],[16.76,2.59],[17.02,2.41],[17.26,1.93],[17.34,1.25],[17.43,1.15],[17.53,.55],[17.73,.71],[18,.51],[18.25,.2],[18.77,0]]
+ profile.forEach(([y,r],j)=>{
+   for(let i=0;i<96;i++){
+     const a=i*TAU/96,t=j>=4&&j<10?Math.sin(a*24):0
+     const rad=r*(1+.075*t)
+     point(Math.cos(a)*rad,y,Math.sin(a)*rad,.4+t*.23,(.02+Math.max(0,Math.cos(a))*.52)*(1+.55*t))
+     if(j){const k=crown+(j-1)*96,l=k+i,m=k+(i+1)%96;face(l,m,m+96,l+96)}
+   }
+ })
+ // Local grey sandstone grain, shared by all the courses.
+ const stone=fbmCanvas(256,256,312,6,8,.82)
+ const geo=new THREE.BufferGeometry()
+ for(const [key,v,n] of [['position',pos,3],['color',col,3],['uv',uv,2]])geo.setAttribute(key,new THREE.Float32BufferAttribute(v,n))
+ geo.setIndex(idx)
+ g.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tx(stone,{wrap:THREE.RepeatWrapping,srgb:false,aniso:2}),side:THREE.DoubleSide,vertexColors:true})))
+ // Bake a miniature carved niche: lotus, chaitya arch and bead mouldings.
+ const tile=cvs(192,384),p=tile.getContext('2d')
+ p.fillStyle='#241815';p.fillRect(0,0,192,384)
+ function relief(path,t){
+   for(const [dx,dy,c] of [[-3,5,'#0b090c'],[2,-2,'#875236'],[0,0,'#37221d']]){
+     p.save();p.translate(dx,dy);p.strokeStyle=c;p.lineWidth=t;p.stroke(path);p.restore()
+   }
+ }
+ for(const i of [5,15,26])relief(new Path2D('M'+i+' 384V0M'+(192-i)+' 384V0'),6)
+ for(let i=0;i<3;i++){
+   const path=new Path2D()
+   path.moveTo(36+i*9,340);path.lineTo(36+i*9,147)
+   path.bezierCurveTo(36+i*9,86,78,97,96,32+i*14)
+   path.bezierCurveTo(114,97,156-i*9,86,156-i*9,147);path.lineTo(156-i*9,340)
+   relief(path,5)
+ }
+ for(const y of [15,24,151,162,312,323,335,355,370])relief(new Path2D('M0 '+y+'H192'),7)
+ for(const y of [113,211,270]){
+   p.save();p.translate(96,y)
+   for(let i=0;i<8;i++){p.rotate(Math.PI/4);relief(new Path2D('M0 0Q-12 -18 0 -30Q12 -18 0 0'),4)}
+   p.restore()
+ }
+ const reliefMat=new THREE.MeshBasicMaterial({map:tx(tile,{aniso:2}),color:0xffe1c5})
+ const panels=[],trim=[]
+ for(const side of [-1,1]){
+   for(let j=0;j<9;j++){
+     const x=3.42+j*1.02,z=x<5.1?7.69:x<7.9?7.99:x<8.85?7.69:x<10.9?7.19:6.81
+     panels.push(new THREE.PlaneGeometry(.99,3.43).translate(side*x,2.47,z))
+     trim.push(new THREE.CylinderGeometry(.105,.145,3.5,8).translate(side*(x-.5),2.46,z+.14))
+   }
+   for(let j=0;j<4;j++){
+     const x=1.48+j*.27,z=8.98-j*.14
+     panels.push(new THREE.PlaneGeometry(.25,4.2).translate(side*x,2.1,z))
+     trim.push(new THREE.CylinderGeometry(.093,.12,4.2,10).translate(side*(x-.12),2.1,z))
+   }
+ }
+ for(const [y,w,z] of [[4.13,5,8.95],[4.36,5.45,8.89],[4.55,5.7,8.81]])trim.push(new THREE.BoxGeometry(w,.16,.26).translate(0,y,z))
+ g.add(new THREE.Mesh(mergeGeos(panels),reliefMat))
+ g.add(new THREE.Mesh(mergeGeos(trim),new THREE.MeshBasicMaterial({map:tx(stone,{aniso:2,srgb:false}),color:0x38251d})))
+ // Recessed warm light falls away from the threshold towards the lintel.
+ const doorTex=cvs(128,196),c=doorTex.getContext('2d')
+ const glow=c.createRadialGradient(65,178,4,65,178,167)
+ for(const [n,color] of [[0,'#ffe6a4'],[.29,'#ffac53'],[.65,'#a34a24'],[1,'#281921']])glow.addColorStop(n,color)
+ c.fillStyle=glow;c.fillRect(0,0,128,196)
+ // Recessed carved portals echo inside the sanctuary.
+ for(let k=0;k<5;k++){
+   const left=k*6,top=k*8
+   c.fillStyle='rgba(15,7,12,.4)'
+   c.fillRect(left,top,4,196-top);c.fillRect(124-left,top,4,196-top)
+   c.fillRect(left,top,128-2*left,7)
+   c.fillStyle='rgba(255,161,72,.24)'
+   c.fillRect(left+4,top,1,196-top);c.fillRect(123-left,top,1,196-top)
+ }
+ const door=new THREE.Mesh(new THREE.PlaneGeometry(2.79,4.1),new THREE.MeshBasicMaterial({map:tx(doorTex),color:hdr(1.85,1.32,.66)}))
+ door.position.set(0,2.02,8.8);g.add(door)
+ g.position.set(0,F,TEMPLE_Z);WORLD.templeTop=F+18.77;scene.add(g);WORLD.temple=g
    /* the glow the hall pushes out over its own steps */
-  const spill = new THREE.Mesh(new THREE.PlaneGeometry(30, 16),
+  const spill = new THREE.Mesh(new THREE.PlaneGeometry(12, 10),
     new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(255,150,66,.80)', 'rgba(240,96,26,.24)')),
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .30 }));
-  spill.position.set(0, F + 3.0, TEMPLE_Z + 5.6); spill.renderOrder = 2;
+  spill.position.set(0, F + 1.45, TEMPLE_Z + 9.7); spill.renderOrder = 2;
   scene.add(spill); WORLD.hallHalo = spill;
 
   /* the band of mist that separates the hall from the trees behind it — the
      one thing that stops the whole background reading as a single flat cut-out */
   const mist = new THREE.Mesh(new THREE.PlaneGeometry(64, 20),
-    new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(150,178,190,.62)', 'rgba(104,138,154,.20)')),
+    new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(242,154,103,.51)', 'rgba(183,103,86,.17)')),
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .17 }));
   mist.position.set(0, F - 1.4, TEMPLE_Z + 10); mist.renderOrder = 2; scene.add(mist);
 }
-function buildEntrance(){
- const g=new THREE.Group(),{pillar,drum,commit}=stonework(g)
- for(const side of [-1,1])for(const [x,z,h] of [[6.86,-8.6,4.8],[8.6,-17.7,6.7]]){
-   pillar(side*x,0,z,h,.44)
-   drum(side*x,h+.13,z,.84,.56,.27,2,12)
-   drum(side*x,h+.49,z,.5,.1,.49,1,12)
- }
- commit(.47);scene.add(g)
-}
 
-const MOON = { x: 17.9, y: 31.9, z: -72, r: 8.6 };
+const MOON = { x: 12, y: 29.5, z: -72, r: 10.3 };
 function buildMoon() {
   const disc = new THREE.Mesh(new THREE.PlaneGeometry(MOON.r * 2, MOON.r * 2),
     /* The whole blood-moon grade lives here, on a near-neutral albedo. The
@@ -2573,7 +2583,7 @@ function buildMoon() {
        is decoded out of sRGB before this multiplies it, so the tint has to be
        written in linear, where the same look is ≈ .21. Reading the ratio
        straight off the reference is what left the moon a pale pink. */
-    new THREE.MeshBasicMaterial({ map: tx(texMoon()), color: hdr(6.6, 1.55, .93),
+    new THREE.MeshBasicMaterial({ map: tx(texMoon()), color: hdr(4.5, 1.48, .72),
       transparent: true, depthWrite: false, fog: false, toneMapped: false }));
   disc.position.set(MOON.x, MOON.y, MOON.z); disc.renderOrder = 1;
   scene.add(disc); WORLD.moon = disc;
@@ -2596,27 +2606,23 @@ function placeMoon() {
 
 function buildLantern(x, z, s, y) {
 
-  const g=new THREE.Group()
-  const brass=lib('deepa',()=>new THREE.MeshStandardMaterial({color:0xd4a24c,metalness:.55,roughness:.34,emissive:0x74390b}))
+  const g=new THREE.Group(),base=[],flames=[]
+  const brass=lib('deepa',()=>new THREE.MeshStandardMaterial({color:0x674225,metalness:.74,roughness:.5,emissive:0x241507}))
   for(const [y,r,R,h] of [[.09,.5,.36,.18],[.22,.39,.19,.13],[.76,.104,.073,1],[.45,.18,.14,.12],[1.18,.16,.23,.16],[1.39,.16,.48,.27],[1.56,.53,.52,.075]]){
-    const piece=new THREE.Mesh(new THREE.CylinderGeometry(R,r,h,20),brass);piece.position.y=y;g.add(piece)
+    base.push(new THREE.CylinderGeometry(R,r,h,16).translate(0,y,0))
   }
-  const paneMat=new THREE.MeshBasicMaterial({color:hdr(6,2.4,.35)})
+  const paneMat=new THREE.MeshBasicMaterial({color:hdr(3.1,1.25,.26)})
   for(let i=0;i<5;i++){
-    const flame=new THREE.Mesh(new THREE.SphereGeometry(.073,10,7),paneMat)
-    flame.position.set(.39*Math.sin(i*TAU/5),1.72,.39*Math.cos(i*TAU/5));flame.scale.y=2.3;g.add(flame)
+    flames.push(new THREE.SphereGeometry(.056,8,5).scale(1,2.6,1).translate(.39*Math.sin(i*TAU/5),1.72,.39*Math.cos(i*TAU/5)))
   }
-  WORLD.lanternPane=WORLD.lanternPane||paneMat
+  g.add(new THREE.Mesh(mergeGeos(base),brass),new THREE.Mesh(mergeGeos(flames),paneMat))
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4),
     new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(255,120,60,.9)', 'rgba(255,60,24,.28)')),
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .5 }));
   glow.position.y = 1.66; glow.renderOrder = 2; g.add(glow);
   glow.userData.billboard = true;
 
-  const lt = new THREE.PointLight(0xff5a24, 2.6, 9, 2);
-  lt.position.set(0, 1.66, 0); g.add(lt);
-  WORLD.lanternLights = WORLD.lanternLights || [];
-  WORLD.lanternLights.push(lt); WORLD.lanternGlows = WORLD.lanternGlows || []; WORLD.lanternGlows.push(glow);
+  WORLD.lanternGlows = WORLD.lanternGlows || []; WORLD.lanternGlows.push(glow);
 
   g.position.set(x, y || 0, z); g.scale.setScalar(s || 1);
   scene.add(g);
@@ -2648,7 +2654,7 @@ function buildRocks() {
 /* ------------------------------- the transparent-PNG foreground layers */
 function cutoutMaterial(canvasEl, sway) {
   const mat = new THREE.MeshBasicMaterial({
-    map: tx(canvasEl, { aniso: 16 }), transparent: true, depthWrite: true,
+    map: tx(canvasEl, { aniso: 4 }), transparent: true, depthWrite: true,
     alphaTest: .012, side: THREE.DoubleSide, fog: true, color: 0xffffff
   });
   mat.onBeforeCompile = sh => {
@@ -2696,7 +2702,7 @@ function buildForeground() {
   WORLD.fg = [];
   layers.forEach(L => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(L[5], L[6], 12, 12), cutoutMaterial(L[1], L[7]));
-    m.position.set(L[2], L[3], L[4]);
+    m.position.set(L[2], L[3], L[4]); m.userData.restY=L[3];
     m.renderOrder = 20 + WORLD.fg.length;
     m.name = L[0];
     m.frustumCulled = false;
@@ -2744,7 +2750,7 @@ function buildWordmark() {
     x.fillText(g.ch, PAD + g.l, PAD + g.asc);
 
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(cw, chh),
-      new THREE.MeshBasicMaterial({ map: tx(c, { aniso: 16 }), transparent: true,
+      new THREE.MeshBasicMaterial({ map: tx(c, { aniso: 4 }), transparent: true,
         depthWrite: false, side: THREE.DoubleSide, fog: true, opacity: 1 }));
     mesh.position.set(g.pen + (g.r - g.l) / 2, (g.asc - g.desc) / 2 + (PAD - PAD) , 0);
     mesh.position.y = (g.asc - g.desc) / 2;
@@ -2877,7 +2883,7 @@ function buildAtmosphere() {
    walked out from under its weather. */
 const LEAF_AHEAD = 11, LEAF_SPREAD = 12, LEAF_R = 30;
 function buildLeafFall() {
-  const N = LOW ? 110 : 260;
+  const N = LOW ? 34 : 76;
   const mat = new THREE.MeshStandardMaterial({
     map: tx(texLeaf()), alphaTest: .42, side: THREE.DoubleSide,
     color: 0xE8702A, roughness: .84, metalness: 0,
@@ -2885,7 +2891,7 @@ function buildLeafFall() {
        and an emissive red with any green in it comes back out of that pink */
     emissive: 0xff8911, emissiveIntensity: 1.0
   });
-  const inst = new THREE.InstancedMesh(new THREE.PlaneGeometry(.40, .40), mat, N);
+  const inst = new THREE.InstancedMesh(new THREE.PlaneGeometry(.18, .18), mat, N);
   inst.frustumCulled = false; inst.renderOrder = 5;
   inst.castShadow = inst.receiveShadow = false;
   const rnd = mulberry32(404), list = [];
@@ -2938,7 +2944,7 @@ function updateLeaves(dt) {
                l.z + Math.cos(clock * l.sway * .7 + l.swayPh) * l.swayAmp * .6);
     LEAF_E.set(l.roll, l.tilt, sw * .55);
     LEAF_Q.setFromEuler(LEAF_E);
-    LEAF_S.setScalar(l.s);
+    LEAF_S.setScalar(l.s * smooth(2.5, 6.5, LEAF_P.distanceTo(camera.position)));
     LEAF_M.compose(LEAF_P, LEAF_Q, LEAF_S);
     LV.mesh.setMatrixAt(i, LEAF_M);
   }
@@ -3272,7 +3278,7 @@ function createCloth(output, plate, options) {
   }
 
   function syncSize() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     const w = Math.max(1, Math.round(output.clientWidth * dpr));
     const h = Math.max(1, Math.round(output.clientHeight * dpr));
     if (output.width !== w || output.height !== h) { output.width = w; output.height = h; }
@@ -3539,7 +3545,7 @@ function buildCardCloth() {
     if (!url) return;
     const img = new Image();
     img.onload = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
       let plate = null, pw = 0, ph = 0;
       const get = () => {
         const w = Math.round(fr.clientWidth * dpr), h = Math.round(fr.clientHeight * dpr);
@@ -3591,24 +3597,20 @@ function buildLights() {
      nothing else — a range that reaches the roof turns the whole building into
      a paper lantern and the silhouette disappears. */
   const hallL = new THREE.PointLight(0xff8a26, 2.3, 15, 2);
-  hallL.position.set(0, PODIUM + 1.2, TEMPLE_Z + 8.6); scene.add(hallL); WORLD.hallLight = hallL;
-  [-1, 1].forEach(s => {
-    const w = new THREE.PointLight(0xff8420, 2.2, 11, 2);
-    w.position.set(s * 11.4, PODIUM + 1.2, TEMPLE_Z + 5.6); scene.add(w);
-  });
+  hallL.position.set(0, PODIUM + 1.4, TEMPLE_Z + 10.4); scene.add(hallL); WORLD.hallLight = hallL;
+
 
   /* the moon throws almost nothing, but a trace of red high on the right
      keeps it attached to the scene instead of floating on top of it */
   const moonL = new THREE.PointLight(0xff902a, 3.0, 46, 2);
   moonL.position.set(11.0, 17.0, -24.0); scene.add(moonL); WORLD.moonLight = moonL;
 
-  const fill = new THREE.PointLight(0x86c6d2, 0.95, 30, 2);
-  fill.position.set(-1, 13.5, -16.0); scene.add(fill);
+
 
   /* the flight is the spine of the composition — without a lamp of its own it
      falls into the same black as the ground and the eye has nothing to climb */
   const stairL = new THREE.PointLight(0xffa049, 4.2, 17, 2);
-  stairL.position.set(0, 7.6, -26.0); scene.add(stairL);
+  stairL.position.set(0, 7.6, -24.0); scene.add(stairL);
 }
 /* ====================================================== 6 · planar mirror */
 /* ================================================== 7 · post-processing */
@@ -3628,7 +3630,7 @@ function initPost() {
   if (!WANT_POST) return;
   const w = renderer.domElement.width, h = renderer.domElement.height;
   const O = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, type: THREE.HalfFloatType, depthBuffer: false, stencilBuffer: false };
-  POST.scene = new THREE.WebGLRenderTarget(w, h, Object.assign({}, O, { depthBuffer: true, samples: LOW ? 0 : 2 }));
+  POST.scene = new THREE.WebGLRenderTarget(w, h, Object.assign({}, O, { depthBuffer: true, samples: 0 }));
   let lw = Math.max(2, w >> 1), lh = Math.max(2, h >> 1);
   const N = 4;
   for (let i = 0; i < N; i++) {
@@ -4272,7 +4274,7 @@ function resize() {
   }
   /* multisampling is the first thing to go when the budget tightens */
   if (POST.scene) {
-    const want = (!LOW && PERF.scale > .78) ? 2 : 0;
+    const want = 0;
     if (POST.scene.samples !== want) { POST.scene.samples = want; POST.scene.dispose(); }
   }
   CARDS.forEach(C => { C.dirty = true; });
@@ -4295,9 +4297,7 @@ function updateWorld(dt) {
   if (WORLD.hallLight) WORLD.hallLight.intensity = 3.4 * (1 + f * .30) * (1 + Math.sin(clock * .43) * .045);
   /* the moon only breathes — the haze in front of it is what actually moves */
   if (WORLD.moonHalo) WORLD.moonHalo.material.opacity = .44 + f * .10 + Math.sin(clock * .34) * .05;
-  if (WORLD.lanternLights) WORLD.lanternLights.forEach((l, i) => {
-    l.intensity = 2.6 * (1 + f * .55) * (.86 + .22 * Math.sin(clock * (2.3 + i * .7) + i * 2.1) + .1 * pulse);
-  });
+  if(WORLD.lanternGlows)WORLD.lanternGlows.forEach((g,i)=>{g.material.opacity=.42*(1+f*.55)*(.86+.22*Math.sin(clock*(2.3+i*.7)+i*2.1)+.1*pulse)});
   if (WORLD.lanternGlows) WORLD.lanternGlows.forEach(g => { g.quaternion.copy(camera.quaternion); });
 
   /* haze slides across the courtyard */
@@ -4332,9 +4332,9 @@ function updateWorld(dt) {
   /* the cut-out layers dissolve as the camera reaches them, so the path can
      walk straight through the garden instead of steering around the veil */
   if (WORLD.fg) WORLD.fg.forEach(m => {
-    const a = smooth(.9, 4.6, camera.position.z - m.position.z);
+    m.position.y=m.userData.restY-1.3*Math.max(0,4.05-camera.position.y)-6*smooth(.12,1.04,RIG.smooth); const a = smooth(.9, 4.6, camera.position.z - m.position.z);
     m.material.opacity = a;
-    m.visible = a > .006;
+    m.visible = a > .006 && RIG.smooth < 1.05;
   });
   updateLeaves(dt);
   updateWisps(dt);
@@ -4357,7 +4357,7 @@ function render() {
 }
 
 function frame(now) {
-  if (!running) return;
+  if (!running || !onScreen || document.hidden) return;
   const raw = (now - tPrev) / 1000 || 0;
   const dt = Math.min(raw, .05);              /* animation never jumps … */
   tPrev = now; clock += dt;
@@ -4367,7 +4367,7 @@ function frame(now) {
     PERF.acc += raw; PERF.n++;      /* … but the governor reads the truth */
     if (PERF.n >= 40 || PERF.acc > .9) {
       const avg = PERF.acc / PERF.n; PERF.acc = 0; PERF.n = 0;
-      if (avg > .0230 && PERF.scale > .55) { PERF.scale = Math.max(.55, PERF.scale * (avg > .05 ? .64 : .85)); resize(); }
+      if (avg > .0195 && PERF.scale > .55) { PERF.scale = Math.max(.55, PERF.scale * (avg > .05 ? .64 : .85)); resize(); }
       else if (avg < .0138 && PERF.scale < 1) { PERF.scale = Math.min(1, PERF.scale + .08); resize(); }
     }
   }
@@ -4387,7 +4387,13 @@ function frame(now) {
   queue();
 }
 const TIMER = qs('driver', 'raf') === 'timer';
-function queue() { TIMER ? setTimeout(() => frame(performance.now()), 16) : requestAnimationFrame(frame); }
+let onScreen=true,pending=false
+ function queue(){
+   if(!onScreen||pending)return
+   pending=true
+   const run=t=>{pending=false;frame(t)}
+   TIMER?setTimeout(()=>run(performance.now()),16):requestAnimationFrame(run)
+ }
 
 /* ======================================================== 14 · booting */
 const JOBS = [
@@ -4396,10 +4402,10 @@ const JOBS = [
   ['Cutting the approach', () => buildShell()],
   ['Raising the hall', () => buildTemple()],
   ['Lighting the dawn', () => buildMoon()],
-  ['Carving the pillars', () => buildEntrance()],
-  ['Placing the stones', () => {
-    buildRocks();
-    buildLantern(7.4, -7.0, 1.15); buildLantern(-7.6, -5.2, 1.0);
+  ['Carving the stone', () => {}],
+  ['Lighting the steps', () => {
+
+     
     /* The pairs flanking the flight were given flat heights — 2 and PODIUM —
        and the flight does not reach either at those depths, so both pairs hung
        in the air. Solve the step under each one from the same constants the
@@ -4409,15 +4415,13 @@ const JOBS = [
     const cheekTop = z => (stepAt(z) + 1) * (PODIUM / STEPS) + .45;
     const cheekX   = z => (STAIR_W + (STEPS - stepAt(z)) * .052) / 2 + .45;
     [-14.4, -23.5].forEach((z, i) => {
-      const sc = i ? .95 : .90;
+      const sc = i ? .57 : .48;
       buildLantern( cheekX(z), z, sc, cheekTop(z));
       buildLantern(-cheekX(z), z, sc, cheekTop(z));
     });
   }],
   ['Growing the palms', () => {
-    buildMaple(71, 12.6, -13.0, 1.05); buildMaple(72, -11.8, -9.4, .95);
-    buildMaple(73, 14.4, -19.0, .82);   buildMaple(74, -14.5, -17.5, 1.0);
-    buildMaple(75, 16.5, -6.0, .88);
+    buildMaple(71, 16.9, -14.3, .98); buildMaple(72, -17.3, -14.3, .9);
   }],
   ['Painting the near grass', () => buildForeground()],
   ['Cutting the word', () => buildWordmark()],
@@ -4474,10 +4478,15 @@ function fallback(err) {
 function start() {
   addEventListener('resize', () => { resize(); }, { passive: true });
   addEventListener('orientationchange', () => setTimeout(resize, 250));
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { running = false; }
-    else if (!running) { running = true; tPrev = performance.now(); queue(); }
-  });
+  const detail=window.frameElement?.ownerDocument.querySelector('#detail')
+  let visible=true
+  function updateVisibility(){
+    onScreen=visible&&!document.hidden&&!detail?.open
+    if(onScreen&&running){tPrev=performance.now();queue()}
+  }
+  document.addEventListener('visibilitychange',updateVisibility)
+  if(detail)new MutationObserver(updateVisibility).observe(detail,{attributes:true,attributeFilter:['open']})
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;updateVisibility()}).observe(canvas)
   resize();
 
   const shot = Q.get('shot');
